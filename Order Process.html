@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Process - Aura Essence</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Italiana&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="Styles/Order Process.css">
+</head>
+<body>
+<!-- Custom Cursor (matched to homepage) -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div id="rp"></div>
+<div id="toast-container"></div>
+<!-- <button id="btt" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button> -->
+
+<!-- NAV -->
+<!-- CHANGE 1: Search icon removed from nav-actions. Only wishlist, cart, and Shop Now CTA remain. -->
+<nav id="navbar">
+  
+  <img src="Assets/AURA LOGO (1).png" alt=""  class="logo">
+  <ul class="nav-links">
+    <li><a href="index.html"><span>Home</span></a></li>
+    <li><a href="about.html"><span>About</span></a></li>
+    <li class="has-drop">
+      <a href="products.html"><span>Products</span></a>
+      <div class="nav-dropdown">
+        <a href="products.html"><span class="dd-icon">🧴</span> Face Care</a>
+        <a href="products.html"><span class="dd-icon">💧</span> Serums</a>
+        <a href="products.html"><span class="dd-icon">☀️</span> SPF &amp; Sunblocks</a>
+        <a href="products.html"><span class="dd-icon">🌿</span> Hair Care</a>
+        <a href="products.html"><span class="dd-icon">🌹</span> Fragrance</a>
+      </div>
+    </li>
+    <li><a href="Blog.html" ><span>Blog</span></a></li>
+    <li><a href="contact.html"><span>Contact</span></a></li>
+    <li><a href="STORY.HTML"><span>Story</span></a></li>
+    <li><a href="Order Process.html" class="active"><span>Order</span><div class="nav-active-dot"></div></a></li>
+    <li><a href="Login.html"><span>Login</span></a></li>
+  </ul>
+  <div class="nav-actions">
+    <!-- SEARCH ICON REMOVED -->
+    <button class="nav-icon-btn" onclick="showToast('❤️ Saved to wishlist!')">🤍</button>
+    <!-- <button class="nav-icon-btn">🛒</button> -->
+      <button class="nav-icon-btn"><a href="products.html">🛒</a></button>
+    <a href="Order Process.html" class="nav-cta"><span>Shop Now</span></a>
+  </div>
+
+  
+        <button class="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+</nav>
+
+<!-- ANNOUNCE BAR — below nav as requested -->
+<div class="announce">Free delivery on orders over <em>Rs. 3,000</em> <span style="color:var(--gold);margin:0 6px">·</span> Use <em>AURA15</em> for 15% off <span style="color:var(--gold);margin:0 6px">·</span> Same-day delivery in Karachi 🌸</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-tint"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Aura Essence · Secure Checkout</div>
+    <h1>Complete Your <em>Order</em></h1>
+    <div class="hero-sub">One step away from your most luminous skin ever</div>
+  </div>
+</div>
+
+<!-- STEPS -->
+<div class="steps-strip">
+  <div class="steps-inner">
+    <div class="step-node active" id="sn1"><div class="step-dot" id="sd1">1</div><div class="step-name">Bag</div></div>
+    <div class="step-line"><div class="step-fill" id="sf1"></div></div>
+    <div class="step-node" id="sn2"><div class="step-dot" id="sd2">2</div><div class="step-name">Contact</div></div>
+    <div class="step-line"><div class="step-fill" id="sf2"></div></div>
+    <div class="step-node" id="sn3"><div class="step-dot" id="sd3">3</div><div class="step-name">Shipping</div></div>
+    <div class="step-line"><div class="step-fill" id="sf3"></div></div>
+    <div class="step-node" id="sn4"><div class="step-dot" id="sd4">4</div><div class="step-name">Payment</div></div>
+    <div class="step-line"><div class="step-fill" id="sf4"></div></div>
+    <div class="step-node" id="sn5"><div class="step-dot" id="sd5">✓</div><div class="step-name">Done</div></div>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- FORM CARD -->
+  <div class="form-card" id="formCard">
+
+    <!-- STEP 1 — BAG -->
+    <div class="panel active" id="p1">
+      <div class="card-head">
+        <div class="card-step-label">Step 1 of 4</div>
+        <div class="card-title">Review Your Bag</div>
+      </div>
+      <div class="card-body">
+        <div id="cartWrap"></div>
+        <div class="upsell" id="upsellWrap">
+          <div class="upsell-title">Frequently Bought Together</div>
+          <label class="up-item">
+            <input type="checkbox" onchange="addUpsell(this,1200)">
+            <img class="up-img" src="https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?w=100&q=80" alt="">
+            <div class="up-info"><div class="up-name">Travel Cleanser</div><div class="up-desc">60ml · Perfect for travel</div></div>
+            <div class="up-price">+Rs. 1,200</div>
+          </label>
+          <label class="up-item">
+            <input type="checkbox" onchange="addUpsell(this,1800)">
+            <img class="up-img" src="https://images.unsplash.com/photo-1556229162-5c63ed9c4efb?w=100&q=80" alt="">
+            <div class="up-info"><div class="up-name">Rose Water Mist</div><div class="up-desc">100ml · Refresh & set all day</div></div>
+            <div class="up-price">+Rs. 1,800</div>
+          </label>
+          <label class="up-item">
+            <input type="checkbox" onchange="addUpsell(this,800)">
+            <img class="up-img" src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=100&q=80" alt="">
+            <div class="up-info"><div class="up-name">Luxury Sample Kit</div><div class="up-desc">5 bestselling minis</div></div>
+            <div class="up-price">+Rs. 800</div>
+          </label>
+        </div>
+        <button class="main-btn" id="toStep2Btn" onclick="go(2)"><span>Continue to Contact →</span></button>
+        <div class="back-shop"><a href="blog.html">← Continue Shopping</a></div>
+      </div>
+    </div>
+
+    <!-- STEP 2 — CONTACT -->
+    <div class="panel" id="p2">
+      <div class="card-head">
+        <div class="card-step-label">Step 2 of 4</div>
+        <div class="card-title">Contact Information</div>
+      </div>
+      <div class="card-body">
+        <button class="back-btn" onclick="go(1)">← Back to Bag</button>
+        <div class="two">
+          <div class="field" id="fn-w"><label>First Name *</label><input id="fn" type="text" placeholder="Aisha"><div class="err">First name is required.</div></div>
+          <div class="field" id="ln-w"><label>Last Name *</label><input id="ln" type="text" placeholder="Khan"><div class="err">Last name is required.</div></div>
+        </div>
+        <div class="field" id="em-w"><label>Email Address *</label><input id="em" type="email" placeholder="aisha@example.com"><div class="err">Please enter a valid email.</div></div>
+        <div class="field" id="ph-w"><label>Phone Number *</label><div class="icon-field"><input id="ph" type="tel" placeholder="03XX XXXXXXX" maxlength="11" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,11)"><span class="field-icon">📱</span></div><div class="err">Phone number is required.</div></div>
+        <label class="cbox-row"><input type="checkbox" id="cb-news"><span>Subscribe for weekly glow tips &amp; exclusive Aura Essence offers 🌸</span></label>
+        <label class="cbox-row"><input type="checkbox" id="cb-acc"><span>Create an account for faster checkout next time</span></label>
+        <button class="main-btn" onclick="go(3)"><span>Continue to Shipping →</span></button>
+      </div>
+    </div>
+
+    <!-- STEP 3 — SHIPPING -->
+    <div class="panel" id="p3">
+      <div class="card-head">
+        <div class="card-step-label">Step 3 of 4</div>
+        <div class="card-title">Shipping Details</div>
+      </div>
+      <div class="card-body">
+        <button class="back-btn" onclick="go(2)">← Back to Contact</button>
+        <div class="field" id="ad-w"><label>Street Address *</label><input id="ad" type="text" placeholder="House No. 12, Block B, Gulshan-e-Iqbal"><div class="err">Address is required.</div></div>
+        <div class="two">
+          <div class="field" id="ci-w">
+            <label>City *</label>
+            <select id="ci">
+              <option value="">Select City…</option>
+              <option>Karachi</option><option>Lahore</option><option>Islamabad</option>
+              <option>Rawalpindi</option><option>Faisalabad</option><option>Multan</option>
+              <option>Peshawar</option><option>Quetta</option><option>Sialkot</option>
+              <option>Hyderabad</option><option>Other</option>
+            </select>
+            <div class="err">Please select your city.</div>
+          </div>
+          <div class="field" id="zp-w"><label>Postal Code</label><input id="zp" type="text" placeholder="75500"><div class="err">Postal code required.</div></div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label>Province</label>
+            <select id="prov">
+              <option value="">Select…</option>
+              <option>Sindh</option><option>Punjab</option><option>KPK</option>
+              <option>Balochistan</option><option>Gilgit-Baltistan</option><option>AJK</option>
+            </select>
+          </div>
+          <div class="field"><label>Country</label><select id="co"><option>Pakistan</option></select></div>
+        </div>
+        <div class="field" style="margin-top:8px">
+          <label>Delivery Method</label>
+          <div class="ship-opts">
+            <div class="sopt sel" onclick="pickShip(this,0)"><input type="radio" name="ship" checked><div class="sopt-info"><div class="sopt-name">Standard Delivery</div><div class="sopt-desc">Tracked · 5–7 business days · All Pakistan</div></div><div class="sopt-price">Free</div></div>
+            <div class="sopt" onclick="pickShip(this,250)"><input type="radio" name="ship"><div class="sopt-info"><div class="sopt-name">Express Delivery</div><div class="sopt-desc">Priority tracked · 2–3 business days</div></div><div class="sopt-price">Rs. 250</div></div>
+            <div class="sopt" onclick="pickShip(this,500)"><input type="radio" name="ship"><div class="sopt-info"><div class="sopt-name">Same-Day (Karachi Only)</div><div class="sopt-desc">Order before 12pm · Delivered today</div></div><div class="sopt-price">Rs. 500</div></div>
+          </div>
+        </div>
+        <label class="cbox-row" style="margin-top:10px"><input type="checkbox" id="cb-gift" onchange="toggleGift(this)"><span>Add luxury gift wrapping &amp; handwritten card (+Rs. 300) 🎁</span></label>
+        <div class="field" style="margin-top:8px"><label>Delivery Notes (optional)</label><textarea id="notes" rows="2" placeholder="Leave at door, call before delivery…" style="resize:none"></textarea></div>
+        <button class="main-btn" onclick="go(4)"><span>Continue to Payment →</span></button>
+      </div>
+    </div>
+
+    <!-- STEP 4 — PAYMENT -->
+    <div class="panel" id="p4">
+      <div class="card-head">
+        <div class="card-step-label">Step 4 of 4</div>
+        <div class="card-title">Payment Method</div>
+      </div>
+      <div class="card-body">
+        <button class="back-btn" onclick="go(3)">← Back to Shipping</button>
+        <div class="pay-tabs">
+          <div class="ptab sel" onclick="pickPay(this,'card')"><span class="ptab-ico">💳</span>Card</div>
+          <div class="ptab" onclick="pickPay(this,'jazz')"><span class="ptab-ico">📲</span>JazzCash</div>
+          <div class="ptab" onclick="pickPay(this,'easy')"><span class="ptab-ico">💚</span>EasyPaisa</div>
+          <div class="ptab" onclick="pickPay(this,'cod')"><span class="ptab-ico">💵</span>Cash on Delivery</div>
+        </div>
+
+        <div id="cardFields">
+          <div class="field" id="cn-w"><label>Cardholder Name *</label><input id="cn" type="text" placeholder="Aisha Khan"><div class="err">Name is required.</div></div>
+          <div class="icon-field field" id="num-w"><label>Card Number *</label><input id="num" type="text" placeholder="0000  0000  0000  0000" maxlength="19" oninput="fmtCard(this)"><span class="field-icon">💳</span><div class="err">16-digit card number required.</div></div>
+          <div class="two">
+            <div class="field" id="exp-w"><label>Expiry *</label><input id="exp" type="text" placeholder="MM / YY" maxlength="7" oninput="fmtExp(this)"><div class="err">Expiry required.</div></div>
+            <div class="icon-field field" id="cvv-w"><label>CVV *</label><input id="cvv" type="text" placeholder="•••" maxlength="4"><span class="field-icon">🔒</span><div class="err">CVV required.</div></div>
+          </div>
+          <label class="cbox-row"><input type="checkbox" id="cb-save"><span>Save card for faster checkout next time</span></label>
+        </div>
+
+        <div id="altBox" style="display:none">
+          <div class="alt-box">
+            <span class="alt-ico" id="altIco">📲</span>
+            <div class="alt-name" id="altName">JazzCash</div>
+            <div class="alt-desc" id="altDesc">Enter your JazzCash number and you'll receive a payment request on your phone.</div>
+            <div class="field" style="max-width:320px;margin:16px auto 0;text-align:left"><label id="altFieldLabel">Mobile Number *</label><input id="altPhone" type="tel" placeholder="03XX XXXXXXX"></div>
+          </div>
+        </div>
+
+        <div class="mini-order">
+          <div class="mini-order-hd">Order Summary</div>
+          <div class="mini-row"><span id="mo-items">Items</span><span id="mo-sub">Rs. 0</span></div>
+          <div class="mini-row"><span>Shipping</span><span id="mo-ship">Free</span></div>
+          <div class="mini-row disc" id="mo-disc-row" style="display:none"><span>Discount</span><span id="mo-disc">-Rs. 0</span></div>
+          <div class="mini-row" id="mo-add-row" style="display:none"><span>Add-ons</span><span id="mo-add">Rs. 0</span></div>
+          <div class="mini-total"><span class="mini-tl">Total</span><span class="mini-ta" id="mo-total">Rs. 0</span></div>
+        </div>
+
+        <button class="main-btn" id="placeBtn" onclick="placeOrder()"><span class="btn-txt">Place Order — Rs. <span id="btnTotal">0</span></span></button>
+        <div class="sec-badges">
+          <div class="sec-badge"><span class="sb-ico">🔒</span>256-bit SSL</div>
+          <div class="sec-badge"><span class="sb-ico">🌿</span>Cruelty Free</div>
+          <div class="sec-badge"><span class="sb-ico">↩️</span>30-Day Returns</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5 — SUCCESS -->
+    <div class="panel" id="p5">
+      <div class="card-body" style="padding:0">
+        <div class="suc-wrap">
+          <div class="confetti-row">🌸 ✨ 💗 ✨ 🌸</div>
+          <div class="suc-ring">🌸</div>
+          <div class="suc-label">Order #DX-<span id="orderNum">0000</span></div>
+          <h2 class="suc-title">Order Confirmed!</h2>
+          <p class="suc-desc">Thank you for choosing Aura Essence. Your order is being lovingly prepared and will be on its way soon. A confirmation has been sent to <strong id="confEmail">your inbox</strong>.</p>
+          <div class="suc-track">
+            <div class="st-col"><span class="st-ico">✅</span><div class="st-name">Confirmed</div><div class="st-sub">Just now</div></div>
+            <div class="st-col"><span class="st-ico">🌸</span><div class="st-name">Preparing</div><div class="st-sub">Within 24h</div></div>
+            <div class="st-col"><span class="st-ico">🚚</span><div class="st-name">Shipped</div><div class="st-sub">1–2 days</div></div>
+            <div class="st-col"><span class="st-ico">📦</span><div class="st-name">Delivered</div><div class="st-sub" id="etaTxt">5–7 days</div></div>
+          </div>
+          <div class="suc-btns">
+           <button class="suc-btn solid" onclick="showTrack()">Track My Order →</button>
+            <!-- <button class="suc-btn ghost" onclick="reset()">Continue Shopping</button> -->
+             <button class="suc-btn ghost" onclick="continueShopping()">Continue Shopping</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sb-card">
+      <div class="sb-head">
+        <div class="sb-title">Your Order</div>
+        <div class="sb-count" id="sbCount">0 items</div>
+      </div>
+      <div class="sb-items" id="sbItems"></div>
+      <div class="promo-area">
+        <div class="promo-wrap">
+          <input class="promo-inp" type="text" id="promoInp" placeholder="Discount code (try GLOW15)">
+          <button class="promo-btn" onclick="applyPromo()">Apply</button>
+        </div>
+        <div id="promoChip" style="display:none" class="promo-chip">✓ <span id="promoMsg"></span></div>
+      </div>
+      <div class="sb-totals">
+        <div class="sbt-row"><span>Subtotal</span><span id="sbSub">Rs. 0</span></div>
+        <div class="sbt-row" id="sbShipRow"><span>Shipping</span><span id="sbShip">Free</span></div>
+        <div class="sbt-row" id="sbAddRow" style="display:none"><span>Add-ons</span><span id="sbAdd">Rs. 0</span></div>
+        <div class="sbt-row disc" id="sbDiscRow" style="display:none"><span id="sbDiscLbl">Discount</span><span id="sbDisc">-Rs. 0</span></div>
+        <div class="sbt-fin"><span class="sbt-lbl">Total</span><span class="sbt-amt" id="sbTotal">Rs. 0</span></div>
+      </div>
+      <div class="sb-trust">
+        <div class="sb-trust-item"><span class="sb-trust-ico">🔒</span><div class="sb-trust-lbl">Secure</div></div>
+        <div class="sb-trust-item"><span class="sb-trust-ico">🌿</span><div class="sb-trust-lbl">Cruelty Free</div></div>
+        <div class="sb-trust-item"><span class="sb-trust-ico">↩️</span><div class="sb-trust-lbl">Free Returns</div></div>
+        <div class="sb-trust-item"><span class="sb-trust-ico">✨</span><div class="sb-trust-lbl">Guarantee</div></div>
+      </div>
+      <div class="guarantee">Not happy? We offer a <strong>30-day money-back guarantee</strong> — no questions asked.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-top-inner">
+      <div>
+        <img src="Assets/AURA LOGO (1).png" alt="" class="logo">
+        <p class="footer-desc">Crafting botanical science to reveal your skin's natural luminosity. Where dermatology meets artistry — because your skin deserves both.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <ul class="footer-links-list">
+          <li><a href="products.html"><span class="fl-icon">›</span>All Products</a></li>
+          <li><a href="products.html"><span class="fl-icon">›</span>New Arrivals</a></li>
+          <li><a href="products.html"><span class="fl-icon">›</span>Best Sellers</a></li>
+          <li><a href="products.html"><span class="fl-icon">›</span>Face Care</a></li>
+          <li><a href="products.html"><span class="fl-icon">›</span>Hair Care</a></li>
+          <li><a href="products.html"><span class="fl-icon">›</span>Fragrance</a></li>
+          <!-- <li><a href="products.html"><span class="fl-icon">›</span>Gift Sets</a></li> -->
+          <!-- <li><a href="products.html"><span class="fl-icon">›</span>Bundles</a></li> -->
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Help &amp; Info</div>
+        <ul class="footer-links-list">
+          <li><a href="about.html"><span class="fl-icon">›</span>About Us</a></li>
+          <li><a href="products.html"><span class="fl-icon">›</span>Our Ingredients</a></li>
+          <!-- <li><a href="#"><span class="fl-icon">›</span>Sustainability</a></li> -->
+          <li><a href="Order Process.html"><span class="fl-icon">›</span>Track Your Order</a></li>
+          <!-- <li><a href="#"><span class="fl-icon">›</span>Shipping Policy</a></li> -->
+          <!-- <li><a href="#"><span class="fl-icon">›</span>Returns &amp; Refunds</a></li> -->
+          <!-- <li><a href="#"><span class="fl-icon">›</span>FAQs</a></li> -->
+          <!-- <li><a href="#"><span class="fl-icon">›</span>Careers</a></li> -->
+
+        </ul>
+
+        <ul class="footer-links-list">
+            <li><a href="Blog.html" onclick="clearAll()"><span class="fl-icon">›</span>All Articles</a></li>
+            <li><a href="index.html" onclick="event.preventDefault();document.querySelector('[data-cat=skincare]').click()"><span class="fl-icon">›</span>Skincare</a></li>
+            <li><a href="products.html" onclick="event.preventDefault();document.querySelector('[data-cat=ingredients]').click()"><span class="fl-icon">›</span>Ingredients</a></li>
+            <li><a href="Blog.html" onclick="event.preventDefault();document.querySelector('[data-cat=reviews]').click()"><span class="fl-icon">›</span>Reviews</a></li>
+          </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact Us</div>
+        <div class="footer-contact-item"><span class="fi-icon">📍</span><span>123 Glow Street, Beauty District,<br>Karachi, Pakistan</span></div>
+        <div class="footer-contact-item"><span class="fi-icon">📞</span><a href="tel:+92300000000">+92 300 000 0000</a></div>
+        <div class="footer-contact-item"><span class="fi-icon">✉️</span><a href="mailto:hello@auraessence.pk">hello@auraessence.pk</a></div>
+        <div class="footer-contact-item"><span class="fi-icon">🕐</span><span>Mon – Sat: 9am – 6pm PKT</span></div>
+        <div style="margin-top:20px">
+          <div class="footer-col-title">The Glow Journal</div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <div class="footer-copy">© 2026 Aura Essence. All Rights Reserved.</div>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Sitemap</a>
+      </div>
+      <div class="footer-made">Designed by Alina Goli</div>
+    </div>
+  </div>
+</footer>
+<script>
+// Simple mobile nav toggle
+const hamburger = document.getElementById('hamburger');
+const overlay = document.getElementById('mobileOverlay');
+const drawer = document.getElementById('mobileDrawer');
+
+if (hamburger) {
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    overlay?.classList.toggle('open');
+    drawer?.classList.toggle('open');
+    document.body.style.overflow = drawer?.classList.contains('open') ? 'hidden' : '';
+  });
+}
+if (overlay) {
+  overlay.addEventListener('click', () => {
+    hamburger?.classList.remove('open');
+    overlay.classList.remove('open');
+    drawer?.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+}
+// Close on escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    hamburger?.classList.remove('open');
+    overlay?.classList.remove('open');
+    drawer?.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+});
+//* ── CURSOR (matched to homepage) ── */
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+});
+(function animRing() {
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    cursorRing.style.left = rx + 'px'; cursorRing.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+})();
+
+function showTrack(){
+  toast('Order tracking coming soon! We\'ll email you updates 📦');
+}
+
+function continueShopping(){
+  window.location.href = 'products.html';
+}
+
+function showToast(msg){ toast(msg); }
+// ── TOAST ──
+function toast(msg){
+  const w=document.getElementById('toast-wrap');
+  const t=document.createElement('div');t.className='toast';t.textContent=msg;
+  w.appendChild(t);
+  setTimeout(()=>{t.style.animation='tOut .35s var(--spring) forwards';setTimeout(()=>t.remove(),350)},2600);
+}
+
+// ── CART DATA (sample Dermix products in PKR) ──
+const CART_KEY='auraCart';
+function loadCart(){
+  try{ return JSON.parse(localStorage.getItem(CART_KEY))||[]; }
+  catch(e){ return []; }
+}
+function persistCart(){ localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+let cart=loadCart();
+let upsellAmt=0,shipCost=0,discPct=0,giftCost=0,payMethod='card',curStep=1;
+
+
+function sub(){return cart.reduce((a,p)=>a+(p.price*p.qty),0)}
+function disc(){return discPct>0?Math.round(sub()*discPct/100):0}
+function total(){return sub()+shipCost+upsellAmt+giftCost-disc()}
+function fmt(n){return'Rs. '+n.toLocaleString('en-PK')}
+
+function prodThumb(p,size){
+  if (p.img) return `<img class="prod-img" src="${p.img}" alt="${p.name}" loading="lazy" style="width:${size}px;height:${size}px">`;
+  return `<div style="width:${size}px;height:${size}px;border-radius:10px;background:var(--blush);display:flex;align-items:center;justify-content:center;font-size:${Math.round(size*0.5)}px;flex-shrink:0">${p.emoji||'🧴'}</div>`;
+}
+
+function updateTotals(){
+  const s=sub(),d=disc(),tot=total(),cnt=cart.reduce((a,p)=>a+p.qty,0);
+  const addT=upsellAmt+giftCost;
+  // Sidebar
+  document.getElementById('sbSub').textContent=fmt(s);
+  document.getElementById('sbShip').textContent=shipCost===0?'Free':fmt(shipCost);
+  document.getElementById('sbTotal').textContent=fmt(tot);
+  document.getElementById('sbCount').textContent=cnt+' item'+(cnt!==1?'s':'');
+  const sar=document.getElementById('sbAddRow');
+  if(addT>0){sar.style.display='flex';document.getElementById('sbAdd').textContent=fmt(addT)}else sar.style.display='none';
+  const sdr=document.getElementById('sbDiscRow');
+  if(d>0){sdr.style.display='flex';document.getElementById('sbDiscLbl').textContent='Discount ('+discPct+'%)';document.getElementById('sbDisc').textContent='-'+fmt(d)}else sdr.style.display='none';
+  // Mini order (step 4)
+  document.getElementById('mo-items').textContent=cnt+' item'+(cnt!==1?'s':'');
+  document.getElementById('mo-sub').textContent=fmt(s);
+  document.getElementById('mo-ship').textContent=shipCost===0?'Free':fmt(shipCost);
+  document.getElementById('mo-total').textContent=fmt(tot);
+  document.getElementById('btnTotal').textContent=tot.toLocaleString('en-PK');
+  const mar=document.getElementById('mo-add-row');
+  if(addT>0){mar.style.display='flex';document.getElementById('mo-add').textContent=fmt(addT)}else mar.style.display='none';
+  const mdr=document.getElementById('mo-disc-row');
+  if(d>0){mdr.style.display='flex';document.getElementById('mo-disc').textContent='-'+fmt(d)}else mdr.style.display='none';
+}
+
+// Blur validation — show errors on field leave
+document.getElementById('fn').addEventListener('blur', () => req('fn','fn-w'));
+document.getElementById('ln').addEventListener('blur', () => req('ln','ln-w'));
+document.getElementById('em').addEventListener('blur', () => {
+  const em = document.getElementById('em'), ew = document.getElementById('em-w');
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(em.value.trim())) ew.classList.add('bad');
+  else ew.classList.remove('bad');
+});
+document.getElementById('ph').addEventListener('blur', () => {
+  const ph = document.getElementById('ph'), pw = document.getElementById('ph-w');
+  const val = ph.value.trim().replace(/\s/g,'');
+  if (!val || val.length !== 11 || !/^[0-9]+$/.test(val)) pw.classList.add('bad');
+  else pw.classList.remove('bad');
+});
+document.getElementById('ad').addEventListener('blur', () => req('ad','ad-w'));
+document.getElementById('ci').addEventListener('blur', () => {
+  const ci = document.getElementById('ci'), cw = document.getElementById('ci-w');
+  if (!ci.value) cw.classList.add('bad'); else cw.classList.remove('bad');
+});
+
+function renderCart(){
+  const w=document.getElementById('cartWrap'),btn=document.getElementById('toStep2Btn');
+  if(!cart.length){
+    w.innerHTML=`<div class="empty-cart"><div class="empty-ico">🛒</div><h3>Your bag is empty</h3><p>Add some glow-boosting products first!</p><button class="main-btn" style="max-width:200px;margin:0 auto" onclick="window.location='blog.html'"><span>Browse Products</span></button></div>`;
+    if(btn)btn.disabled=true;updateTotals();renderSidebar();return;
+  }
+  if(btn)btn.disabled=false;
+  const rows=cart.map(p=>`
+    <tr class="ct-row">
+     <td><div class="prod-cell">${prodThumb(p,70)}<div><div class="prod-name">${p.name}</div><div class="prod-var">${p.variant}</div></div></div></td>
+      <td class="prod-price">${fmt(p.price)}</td>
+      <td><div class="qty-wrap"><button class="qty-btn" onclick="chg(${p.id},-1)">−</button><span class="qty-n">${p.qty}</span><button class="qty-btn" onclick="chg(${p.id},1)">+</button></div></td>
+      <td class="prod-sub">${fmt(p.price*p.qty)}</td>
+      <td><button class="rm-btn" onclick="rem(${p.id})" title="Remove">✕</button></td>
+    </tr>`).join('');
+  w.innerHTML=`<table class="ct"><thead><tr><th>Product</th><th>Price</th><th style="text-align:center">Qty</th><th style="text-align:center">Total</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+  updateTotals();renderSidebar();
+}
+
+function renderSidebar(){
+  const el=document.getElementById('sbItems');
+  if(!cart.length){el.innerHTML='<div style="padding:16px 20px;font-size:.82rem;color:var(--text-soft)">No items yet.</div>';return}
+  el.innerHTML=cart.map(p=>`
+    <div class="sb-item">
+      <div class="sb-img-w">${prodThumb(p,44)}<div class="sb-qty-badge">${p.qty}</div></div>
+      <div class="sb-info"><div class="sb-name">${p.name}</div><div class="sb-var">${p.variant}</div></div>
+      <div class="sb-price">${fmt(p.price*p.qty)}</div>
+    </div>`).join('');
+}
+
+// function chg(id,d){
+//   const p=cart.find(x=>x.id===id);if(!p)return;
+//   const nq=p.qty+d;if(nq<1){rem(id);return}
+//   p.qty=nq;renderCart();toast('Quantity updated ✓');
+// }
+// function rem(id){
+//   cart=cart.filter(x=>x.id!==id);
+//   renderCart();toast('Removed from bag');
+// }
+
+function chg(id,d){
+  const p=cart.find(x=>x.id===id);if(!p)return;
+  const nq=p.qty+d;if(nq<1){rem(id);return}
+  p.qty=nq;persistCart();renderCart();toast('Quantity updated ✓');
+}
+function rem(id){
+  cart=cart.filter(x=>x.id!==id);
+  persistCart();renderCart();toast('Removed from bag');
+}
+function addUpsell(el,price){
+  upsellAmt+=el.checked?price:-price;
+  updateTotals();toast(el.checked?'Added to your order ✓':'Removed');
+}
+function pickShip(el,cost){
+  document.querySelectorAll('.sopt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');el.querySelector('input').checked=true;
+  shipCost=cost;updateTotals();toast('Shipping method updated ✓');
+}
+function toggleGift(el){
+  giftCost=el.checked?300:0;updateTotals();
+  toast(el.checked?'Gift wrapping added 🎁':'Gift wrapping removed');
+}
+function applyPromo(){
+  const v=document.getElementById('promoInp').value.trim().toUpperCase();
+  const map={GLOW15:15,AURAESSENCE10:10,BLOOM20:20};
+  if(map[v]){
+    discPct=map[v];updateTotals();
+    document.getElementById('promoChip').style.display='inline-flex';
+    document.getElementById('promoMsg').textContent=v+' — '+map[v]+'% off applied!';
+    toast('🌸 '+map[v]+'% discount applied!');
+  } else {
+    toast('Code not recognised — try GLOW15');
+  }
+}
+function pickPay(el,m){
+  document.querySelectorAll('.ptab').forEach(t=>t.classList.remove('sel'));
+  el.classList.add('sel');payMethod=m;
+  const cf=document.getElementById('cardFields'),ab=document.getElementById('altBox');
+  if(m==='card'){cf.style.display='block';ab.style.display='none';}
+  else{
+    cf.style.display='none';ab.style.display='block';
+    const map={
+      jazz:['📲','JazzCash','Enter your JazzCash number — you\'ll receive a payment request.','JazzCash Number *'],
+      easy:['💚','EasyPaisa','Enter your EasyPaisa number — you\'ll receive a payment request.','EasyPaisa Number *'],
+      cod:['💵','Cash on Delivery','Pay when your order arrives at your doorstep. No card needed!','']
+    };
+    const d=map[m];
+    document.getElementById('altIco').textContent=d[0];
+    document.getElementById('altName').textContent=d[1];
+    document.getElementById('altDesc').textContent=d[2];
+    const af=document.getElementById('altPhone').parentElement.parentElement;
+    if(m==='cod'){af.style.display='none'}else{af.style.display='block';document.getElementById('altFieldLabel').textContent=d[3]}
+  }
+}
+function fmtCard(el){let v=el.value.replace(/\D/g,'').substring(0,16);v=v.replace(/(.{4})/g,'$1  ').trim();el.value=v;}
+function fmtExp(el){let v=el.value.replace(/\D/g,'');if(v.length>=2)v=v.substring(0,2)+' / '+v.substring(2,4);el.value=v;}
+
+function req(inpId,wrapId){
+  const el=document.getElementById(inpId),wr=document.getElementById(wrapId);
+  if(!el||!wr)return true;
+  if(!el.value.trim()){wr.classList.add('bad');return false;}
+  wr.classList.remove('bad');return true;
+}
+function validate(step){
+  let ok=true;
+  if(step===2){
+    if(!req('fn','fn-w'))ok=false;
+    if(!req('ln','ln-w'))ok=false;
+    const em=document.getElementById('em'),ew=document.getElementById('em-w');
+    const emailRegex=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!emailRegex.test(em.value.trim())){ew.classList.add('bad');ok=false;}else ew.classList.remove('bad');
+    const ph=document.getElementById('ph'),pw=document.getElementById('ph-w');
+    const phVal=ph.value.trim();
+    if(!phVal||phVal.length!==11||!/^[0-9]+$/.test(phVal)){pw.classList.add('bad');ok=false;}else pw.classList.remove('bad');
+  }
+  if(step===3){
+    if(!req('ad','ad-w'))ok=false;
+    const ci=document.getElementById('ci'),cw=document.getElementById('ci-w');
+    if(!ci.value){cw.classList.add('bad');ok=false;}else cw.classList.remove('bad');
+  }
+  if(step===4&&payMethod==='card'){
+    if(!req('cn','cn-w'))ok=false;
+    const n=document.getElementById('num'),nw=document.getElementById('num-w');
+    if(n.value.replace(/\s/g,'').length<16){nw.classList.add('bad');ok=false;}else nw.classList.remove('bad');
+    if(!req('exp','exp-w'))ok=false;
+    if(!req('cvv','cvv-w'))ok=false;
+  }
+  if(!ok)toast('Please fill in all required fields 🌸');
+  return ok;
+}
+function setSteps(n){
+  for(let i=1;i<=5;i++){
+    const sn=document.getElementById('sn'+i),sd=document.getElementById('sd'+i);
+    sn.classList.remove('active','done');
+    if(i<n){sn.classList.add('done');sd.textContent='✓';}
+    else{sd.textContent=i===5?'✓':i;}
+    if(i===n)sn.classList.add('active');
+    const sf=document.getElementById('sf'+i);
+    if(sf)sf.style.width=i<n?'100%':'0%';
+  }
+}
+
+function go(n){
+  if(n>curStep&&!validate(curStep))return;
+  if(n>1&&cart.length===0){toast('Your bag is empty!');return;}
+  curStep=n;
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+  setSteps(n);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function placeOrder(){
+  if(!validate(4))return;
+  const btn=document.getElementById('placeBtn');
+  btn.disabled=true;
+  btn.querySelector('.btn-txt').textContent='Processing… Please wait 🌸';
+  setTimeout(()=>{
+    btn.disabled=false;
+    const email=document.getElementById('em').value||'your inbox';
+    document.getElementById('confEmail').textContent=email;
+    document.getElementById('orderNum').textContent=Math.floor(1000+Math.random()*9000);
+    const etaMap={0:'5–7 business days',250:'2–3 business days',500:'Today (Same-Day)'};
+    document.getElementById('etaTxt').textContent=etaMap[shipCost]||'5–7 business days';
+//     go(5);toast('Order placed! 🌸 Thank you for choosing Aura Essence!');
+//   },2200);
+// }
+go(5);toast('Order placed! 🌸 Thank you for choosing Aura Essence!');
+    cart=[];persistCart();
+  },2200);
+}
+
+ 
+  // ── CART DATA (loaded from products page) ──
+function reset(){
+  cart=[];
+  persistCart();
+  upsellAmt=0;shipCost=0;discPct=0;giftCost=0;
+  document.getElementById('promoChip').style.display='none';
+  document.getElementById('promoInp').value='';
+  renderCart();go(1);
+}
+
+
+renderCart();setSteps(1);
+
+</script>
+</body>
+</html>

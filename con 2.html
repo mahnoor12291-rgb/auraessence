@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us — Aura Essence</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Italiana&family=Jost:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"/>
+  <link rel="stylesheet" href="Styles/Contact.css">
+  <link rel="stylesheet" href="Styles/Blog.css">
+</head>
+<body>
+<!-- ═══════════════════ LOADER ═══════════════════ -->
+<div id="loader">
+  <div class="loader-logo">Aura <span style="color:var(--gold-light);font-style:normal;">Essence</span></div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <div style="font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,173,210,0.5);">Luxury Skincare</div>
+</div>
+<!-- Custom Cursor (matched to Blog page) -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div id="rp"></div>
+<div id="toast-container"></div>
+
+<nav id="navbar">
+  
+  <img src="Assets/AURA LOGO (1).png" alt=""  class="logo">
+  <ul class="nav-links">
+    <li><a href="index.html"><span>Home</span></a></li>
+    <li><a href="about.html"><span>About</span></a></li>
+    <li class="has-drop">
+      <a href="products.html"><span>Products</span></a>
+      <div class="nav-dropdown">
+        <a href="products.html"><span class="dd-icon">🧴</span> Face Care</a>
+        <a href="products.html"><span class="dd-icon">💧</span> Serums</a>
+        <a href="products.html"><span class="dd-icon">☀️</span> SPF &amp; Sunblocks</a>
+        <a href="products.html"><span class="dd-icon">🌿</span> Hair Care</a>
+        <a href="products.html"><span class="dd-icon">🌹</span> Fragrance</a>
+      </div>
+    </li>
+    <li><a href="Blog.html"><span>Blog</span></a></li>
+    <li><a href="contact.html" class="active"><span>Contact</span><div class="nav-active-dot"></div></a></li>
+    <li>
+      <a href="Order Process.html"><span>Order</span></a>
+      <div class="nav-dropdown">
+      </div>
+    </li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-icon-btn" onclick="showToast('❤️ Saved to wishlist!')">🤍</button>
+    <button class="nav-icon-btn"><a href="products.html">🛒</a></button>
+    <a href="Order Process.html" class="nav-cta"><span>Shop Now</span></a>
+  </div>
+
+  <button class="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section class="hero">
+        <div class="bg-watermark">Aura Essence</div>
+        
+        <div class="hero-container">
+            <div class="hero-text">
+                <div class="eyebrow">Concierge Service</div>
+                <h1>Let’s start your <br><em>skin journey</em></h1>
+                <p class="desc">
+                    Our experts are dedicated to helping you achieve a radiant glow. Reach out for personalized guidance or any questions about our botanical formulas.
+                </p>
+            </div>
+
+            <div class="hero-img-box">
+                <div class="arch-wrapper">
+                    <img src="Assets/WhatsApp Image 2026-06-27 at 01.19.56.jpeg" alt="Aura Essence">
+                </div>
+                
+                <div class="floating-badge">
+                    <span>★ Pure & Organic</span>
+                    <p>100% Natural Essence</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="info-strip">
+        <!-- Email -->
+        <div class="info-card">
+            <div class="icon-circle">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z"/></svg>
+            </div>
+            <label>Email Us</label>
+            <h3>hello@lumiere.com</h3>
+            <p>Personalized skin advice in 24h</p>
+        </div>
+
+        <!-- Phone -->
+        <div class="info-card">
+            <div class="icon-circle">
+                <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            </div>
+            <label>Direct Line</label>
+            <h3>+33 1 42 86 00 00</h3>
+            <p>Available Mon – Fri, 9am – 6pm</p>
+        </div>
+
+        <!-- Live Chat -->
+        <div class="info-card">
+            <div class="icon-circle">
+                <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+            </div>
+            <label>Live Concierge</label>
+            <h3>Chat Now</h3>
+            <p>Instant experts at your service</p>
+        </div>
+    </div>
+
+<div class="contact-main">
+    <!-- LEFT: Visual Info Card -->
+    <div class="contact-left" data-aos="fade-right">
+      <div class="eyebrow">Connect With Us</div>
+      <h2 style="font-size: 3rem; margin-bottom: 2.5rem; line-height: 1.1;">Experience<br/><em>Pure Beauty</em></h2>
+      
+      <div class="contact-detail">
+        <div class="detail-icon">📍</div>
+        <div>
+          <div class="detail-label">Atelier Address</div>
+          <div class="detail-value">12 Rue du Faubourg, Paris</div>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="detail-icon">✨</div>
+        <div>
+          <div class="detail-label">Partnerships</div>
+          <div class="detail-value">press@lumiere.com</div>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="detail-icon">📱</div>
+        <div>
+          <div class="detail-label">Customer Care</div>
+          <div class="detail-value">+33 1 42 86 00 00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Modern Form -->
+    <div class="contact-right" data-aos="fade-left">
+      <div class="eyebrow">Online Inquiry</div>
+      <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Write to <em>us</em></h2>
+      <p style="color: var(--text-soft); font-size: 0.85rem; margin-bottom: 2.5rem;">Select a topic and fill out the form below. Our experts will guide you.</p>
+
+      <form class="form-container" id="formFields" onsubmit="handleSubmit(event)">
+        <div class="input-group">
+          <div class="field-wrapper">
+            <label class="field-label">First Name</label>
+            <input type="text" class="field-input" placeholder="e.g. Sophia" required>
+          </div>
+          <div class="field-wrapper">
+            <label class="field-label">Last Name</label>
+            <input type="text" class="field-input" placeholder="e.g. Miller" required>
+          </div>
+        </div>
+
+        <div class="field-wrapper">
+          <label class="field-label">Email Address</label>
+          <input type="email" class="field-input" placeholder="sophia@example.com" required>
+        </div>
+
+        <div class="field-wrapper">
+          <label class="field-label">How can we assist you?</label>
+          <textarea class="field-input" style="min-height: 140px; resize: none;" placeholder="Tell us about your skin concerns..." required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          SEND MESSAGE
+      </button>
+      </form>
+
+      <div id="successOverlay" style="display:none; text-align: center; padding: 4rem 2rem;">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">✦</div>
+        <h3 style="color: var(--pink-600); font-family: 'Cormorant Garamond'; font-size: 2rem;">Received with love</h3>
+        <p style="color: var(--text-soft); margin-top: 0.5rem;">A skin expert will contact you within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="faq">
+    <div class="faq-inner">
+      <div class="faq-left" data-aos="fade-right">
+        <div class="eyebrow">Quick Answers</div>
+        <h2>Frequently<br/><em>asked</em></h2>
+        <p style="color: var(--text-mid); margin-bottom: 2rem;">Common inquiries about our delivery, products, and expert services.</p>
+      </div>
+
+      <div class="faq-list" data-aos="fade-left">
+        <div class="faq-item open">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            How long does shipping take?
+            <span class="faq-arrow">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Standard shipping across Europe takes 3–5 business days. Express delivery (1–2 days) is available at checkout. International orders typically arrive within 7–12 business days.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Are your products suitable for sensitive skin?
+            <span class="faq-arrow">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes — every Lumière formula is dermatologist-tested for all skin types, including reactive skin. We use no synthetic fragrances, sulphates, or parabens.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            What is your return policy?
+            <span class="faq-arrow">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>We offer a 30-day satisfaction guarantee. If you're not completely happy, return it in its original packaging for a full refund — no questions asked.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Can I speak to a skincare expert?
+            <span class="faq-arrow">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Absolutely. Our in-house skin consultation team offers complimentary virtual consultations. Book by selecting "Consultation" in the form above.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Do you offer wholesale partnerships?
+            <span class="faq-arrow">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes — we partner with select premium retailers and spas worldwide. Please send your business details to press@lumiere.com for consideration.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit">
+  <div class="visit-content">
+    <div class="eyebrow">Visit Us</div>
+    <h2 data-aos="fade-up">Come say <em>hello</em></h2>
+    
+    <div class="visit-detail" data-aos="fade-up" data-aos-delay="100">
+      <span class="visit-icon">📍</span>
+      <div>
+        <strong>Our Atelier</strong><br>
+        12 Rue du Faubourg Saint-Honoré, Paris 75008
+      </div>
+    </div>
+    
+    <div class="visit-detail" data-aos="fade-up" data-aos-delay="200">
+      <span class="visit-icon">🕐</span>
+      <div>
+        <strong>Opening Hours</strong><br>
+        Mon – Fri: 10:00 – 18:00
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Map Container -->
+  <div class="map-container">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.215930107255!2d2.318045976906294!3d48.87311100028249!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66fcc4306385d%3A0xc6659f63566f1201!2s12%20Rue%20du%20Faubourg%20Saint-Honor%C3%A9%2C%2075008%20Paris%2C%20France!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s" 
+      width="100%" 
+      height="100%" 
+      style="border:0;" 
+      allowfullscreen="" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    
+    <!-- Optional: Overlay to make map look slightly darker (Modern UI) -->
+    <div class="map-overlay"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-top-inner">
+      <div>
+        <img src="Assets/AURA LOGO (1).png" alt="" class="logo">
+        <p class="footer-desc">Crafting botanical science to reveal your skin's natural luminosity. Where dermatology meets artistry — because your skin deserves both.</p>
+        <div class="footer-socials">
+          <button class="footer-social-btn" title="Instagram" onclick="showToast('Follow us on Instagram!')">📷</button>
+          <button class="footer-social-btn" title="TikTok" onclick="showToast('Follow us on TikTok!')">🎵</button>
+          <button class="footer-social-btn" title="Twitter" onclick="showToast('Follow us on Twitter!')">🐦</button>
+          <button class="footer-social-btn" title="Facebook" onclick="showToast('Follow us on Facebook!')">📘</button>
+          <button class="footer-social-btn" title="YouTube" onclick="showToast('Subscribe on YouTube!')">▶️</button>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <ul class="footer-links-list">
+          <li><a href="products.html"><span class="fl-icon">›</span>All Products</a></li>
+          <li><a href="products.html"><span class="fl-icon">›</span>New Arrivals</a></li>
+          <li><a href="products.html"><span class="fl-icon">›</span>Best Sellers</a></li>
+          <li><a href="products.html"><span class="fl-icon">›</span>Face Care</a></li>
+          <li><a href="products.html"><span class="fl-icon">›</span>Hair Care</a></li>
+          <li><a href="products.html"><span class="fl-icon">›</span>Fragrance</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Help &amp; Info</div>
+        <ul class="footer-links-list">
+          <li><a href="about.html"><span class="fl-icon">›</span>About Us</a></li>
+          <li><a href="products.html"><span class="fl-icon">›</span>Our Ingredients</a></li>
+          <li><a href="Order Process.html"><span class="fl-icon">›</span>Track Your Order</a></li>
+        </ul>
+        <ul class="footer-links-list">
+          <li><a href="Blog.html"><span class="fl-icon">›</span>All Articles</a></li>
+          <li><a href="index.html"><span class="fl-icon">›</span>Skincare</a></li>
+          <li><a href="products.html"><span class="fl-icon">›</span>Ingredients</a></li>
+          <li><a href="Blog.html"><span class="fl-icon">›</span>Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact Us</div>
+        <div class="footer-contact-item"><span class="fi-icon">📍</span><span>123 Glow Street, Beauty District,<br>Karachi, Pakistan</span></div>
+        <div class="footer-contact-item"><span class="fi-icon">📞</span><a href="tel:+92300000000">+92 300 000 0000</a></div>
+        <div class="footer-contact-item"><span class="fi-icon">✉️</span><a href="mailto:hello@auraessence.pk">hello@auraessencepk</a></div>
+        <div class="footer-contact-item"><span class="fi-icon">🕐</span><span>Mon – Sat: 9am – 6pm PKT</span></div>
+        <div style="margin-top:20px">
+          <div class="footer-col-title">The Glow Journal</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+        <div class="footer-copy">© 2026 Aura Essence. All Rights Reserved.</div>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+          <a href="#">Sitemap</a>
+        </div>
+        <div class="footer-made">Designed by Alina Goli</div>
+      </div>
+    </div>
+  </footer>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+
+      window.addEventListener('load', () => {
+    const loader = document.getElementById('loader');
+    // Wait a brief moment to let the loadFill animation finish (1.8s)
+    setTimeout(() => {
+      loader.classList.add('gone');
+    }, 2000); 
+  });
+
+
+   AOS.init({ duration: 800, once: true });
+
+    function selectTopic(el) {
+      document.querySelectorAll('.topic-chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    function handleSubmit() {
+      document.getElementById('formFields').style.display = 'none';
+      document.getElementById('successOverlay').style.display = 'block';
+    }
+
+    function handleSubmit(event) {
+  event.preventDefault(); // Stops the page from reloading
+  
+  const form = document.getElementById('formFields');
+  
+  // Check if all required fields are filled
+  if (!form.checkValidity()) {
+    form.reportValidity(); // Shows browser validation popups
+    return;
+  }
+
+  // Hide form and show success message
+  form.style.display = 'none';
+  document.getElementById('successOverlay').style.display = 'block';
+}
+    
+    //  TOAST
+    // ═══════════════════════════════════════════════
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = msg;
+      container.appendChild(toast);
+      setTimeout(() => { toast.remove(); }, 2800);
+    }
+
+    // ═══════════════════════════════════════════════
+    //  CUSTOM CURSOR (Blog-style)
+    // ═══════════════════════════════════════════════
+    const cursor = document.getElementById('cursor');
+    const cursorRing = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    });
+    function animateCursorRing() {
+      rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15;
+      cursorRing.style.left = rx + 'px'; cursorRing.style.top = ry + 'px';
+      requestAnimationFrame(animateCursorRing);
+    }
+    animateCursorRing();
+    function addHover(els) {
+      els.forEach(el => {
+        el.addEventListener('mouseenter', () => { cursor.classList.add('hovered'); cursorRing.classList.add('hovered'); });
+        el.addEventListener('mouseleave', () => { cursor.classList.remove('hovered'); cursorRing.classList.remove('hovered'); });
+      });
+    }
+    addHover(document.querySelectorAll('button, a, input, textarea, .info-card, .faq-item'));
+
+    // ═══════════════════════════════════════════════
+    //  SCROLL ANIMATIONS + NAV
+    // ═══════════════════════════════════════════════
+    function observeReveal() {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    }
+    observeReveal();
+
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', scrollY > 80);
+    });
+
+    // ═══════════════════════════════════════════════
+    //  COUNTER ANIMATION
+    // ═══════════════════════════════════════════════
+    function animateCounter(el) {
+      const target = parseInt(el.dataset.count);
+      const duration = 1800;
+      const start = performance.now();
+      const step = t => {
+        const progress = Math.min((t - start) / duration, 1);
+        const val = Math.floor(progress * target);
+        el.textContent = val >= 1000 ? (val / 1000).toFixed(0) + 'k+' : val + '+';
+        if (progress < 1) requestAnimationFrame(step);
+        else el.textContent = target >= 1000 ? (target / 1000).toFixed(0) + 'k+' : target + '+';
+      };
+      requestAnimationFrame(step);
+    }
+    const counterObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { animateCounter(e.target); counterObs.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-count]').forEach(el => counterObs.observe(el));
+
+    // Hamburger menu
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    if (hamburger && navLinks) {
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('open');
+        navLinks.classList.toggle('open');
+      });
+    }
+
+  </script>
+<script src="chatbot.js"></script>
+</body>
+</html>

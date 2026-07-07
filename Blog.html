@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog - Aura Essence</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Italiana&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="Styles/Blog.css">
+</head>
+<body>
+<!-- Custom Cursor (matched to homepage) -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div id="rp"></div>
+<div id="toast-container"></div>
+<button id="btt" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- MODAL -->
+<div id="modal">
+  <div class="modal-bg" onclick="closeMo()"></div>
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeMo()">✕</button>
+    <img class="modal-hero-img" id="m-img" src="" alt="">
+    <div class="modal-body">
+      <div class="modal-cat" id="m-cat"></div>
+      <h2 class="modal-title" id="m-title"></h2>
+      <div class="modal-meta">
+        <img class="modal-av" id="m-av" src="" alt="">
+        <div><div class="modal-aname" id="m-author"></div><div class="modal-arole" id="m-role"></div></div>
+        <div class="modal-badges">
+          <span class="modal-badge" id="m-read"></span>
+          <span class="modal-badge" id="m-date"></span>
+          <span class="modal-badge" id="m-saves"></span>
+        </div>
+      </div>
+      <div class="modal-content" id="m-content"></div>
+      <div class="modal-actions">
+        <button class="m-act-btn primary" id="m-save-btn" onclick="toggleSaveModal()">🤍 Save Article</button>
+        <button class="m-act-btn" onclick="shareArticle()">↗ Share</button>
+        <button class="m-act-btn" onclick="copyLink()">🔗 Copy Link</button>
+        <button class="m-act-btn" onclick="closeMo()">← Back</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<!-- CHANGE 1: Search icon removed from nav-actions. Only wishlist, cart, and Shop Now CTA remain. -->
+<nav id="navbar">
+  
+  <img src="Assets/AURA LOGO (1).png" alt=""  class="logo">
+  <ul class="nav-links">
+    <li><a href="index.html"><span>Home</span></a></li>
+    <li><a href="about.html"><span>About</span></a></li>
+    <li class="has-drop">
+      <a href="products.html"><span>Products</span></a>
+      <div class="nav-dropdown">
+        <a href="products.html"><span class="dd-icon">🧴</span> Face Care</a>
+        <a href="products.html"><span class="dd-icon">💧</span> Serums</a>
+        <a href="products.html"><span class="dd-icon">☀️</span> SPF &amp; Sunblocks</a>
+        <a href="products.html"><span class="dd-icon">🌿</span> Hair Care</a>
+        <a href="products.html"><span class="dd-icon">🌹</span> Fragrance</a>
+      </div>
+    </li>
+    <li><a href="Blog.html" class="active"><span>Blog</span><div class="nav-active-dot"></div></a></li>
+    <li><a href="contact.html"><span>Contact</span></a></li>
+    <li><a href="STORY.HTML"><span>Story</span></a></li>
+    <li><a href="Order Process.html"><span>Order</span></a></li>
+    <li><a href="Login.html"><span>Login</span></a></li>
+  </ul>
+  <div class="nav-actions">
+    <!-- SEARCH ICON REMOVED -->
+    <button class="nav-icon-btn" onclick="showToast('❤️ Saved to wishlist!')">🤍</button>
+    <!-- <button class="nav-icon-btn">🛒</button> -->
+      <button class="nav-icon-btn"><a href="products.html">🛒</a></button>
+    <a href="Order Process.html" class="nav-cta"><span>Shop Now</span></a>
+  </div>
+
+  
+        <button class="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+</nav>
+
+<!-- HERO -->
+<!-- CHANGE 3: Hero illustration from right page added as inline SVG background -->
+<section class="hero">
+
+  <!-- ══ HERO ILLUSTRATION (extracted from right/Aura Essence page) ══ -->
+  <svg class="hero-illustration" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="hg1" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#e8437a" stop-opacity=".14"/>
+        <stop offset="100%" stop-color="#e8437a" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="hg2" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffd6e7" stop-opacity=".5"/>
+        <stop offset="100%" stop-color="#ffd6e7" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="hg3" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#d4a96a" stop-opacity=".12"/>
+        <stop offset="100%" stop-color="#d4a96a" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <!-- Large ambient blobs -->
+    <ellipse cx="1150" cy="180" rx="310" ry="250" fill="url(#hg1)"/>
+    <ellipse cx="200" cy="520" rx="250" ry="200" fill="url(#hg1)"/>
+    <ellipse cx="720" cy="350" rx="490" ry="370" fill="url(#hg2)"/>
+    <ellipse cx="1050" cy="580" rx="200" ry="160" fill="url(#hg3)"/>
+
+    <!-- Decorative rings — top right -->
+    <circle cx="1300" cy="90" r="175" fill="none" stroke="#ff5c9e" stroke-width="1" opacity=".14"/>
+    <circle cx="1300" cy="90" r="120" fill="none" stroke="#ff5c9e" stroke-width=".6" opacity=".09"/>
+    <circle cx="1300" cy="90" r="68" fill="none" stroke="#d4a96a" stroke-width=".5" opacity=".12"/>
+
+    <!-- Decorative ring — bottom left -->
+    <circle cx="80" cy="600" r="135" fill="none" stroke="#ff85b8" stroke-width=".8" opacity=".11"/>
+    <circle cx="80" cy="600" r="80" fill="none" stroke="#ff85b8" stroke-width=".5" opacity=".08"/>
+
+    <!-- Large flower / petal cluster — top right -->
+    <g transform="translate(1185,78) rotate(-20)" opacity=".55">
+      <ellipse cx="0" cy="0" rx="27" ry="52" fill="#f8bbd0" opacity=".72"/>
+      <ellipse cx="30" cy="-10" rx="22" ry="45" fill="#ff85b8" opacity=".58" transform="rotate(30)"/>
+      <ellipse cx="-28" cy="-8" rx="22" ry="45" fill="#ff85b8" opacity=".54" transform="rotate(-30)"/>
+      <ellipse cx="10" cy="30" rx="18" ry="38" fill="#ff5c9e" opacity=".38" transform="rotate(60)"/>
+      <ellipse cx="-10" cy="30" rx="18" ry="38" fill="#ff5c9e" opacity=".38" transform="rotate(-60)"/>
+      <circle cx="0" cy="0" r="10" fill="#e8437a" opacity=".25"/>
+    </g>
+
+    <!-- Medium flower — top right secondary -->
+    <g transform="translate(1345,218) rotate(15)" opacity=".40">
+      <ellipse cx="0" cy="0" rx="18" ry="34" fill="#f8bbd0" opacity=".8"/>
+      <ellipse cx="20" cy="-6" rx="14" ry="29" fill="#ff85b8" opacity=".62" transform="rotate(35)"/>
+      <ellipse cx="-18" cy="-5" rx="14" ry="29" fill="#ff85b8" opacity=".57" transform="rotate(-35)"/>
+      <ellipse cx="8" cy="18" rx="11" ry="24" fill="#ff5c9e" opacity=".35" transform="rotate(65)"/>
+      <circle cx="0" cy="0" r="6.5" fill="#e8437a" opacity=".22"/>
+    </g>
+
+    <!-- Stem / botanical sprig — bottom left -->
+    <g transform="translate(55,548)" opacity=".34">
+      <path d="M0,82 Q20,-22 40,-80" stroke="#c73065" stroke-width="1.5" fill="none" opacity=".42"/>
+      <ellipse cx="17" cy="10" rx="22" ry="11" fill="#ff85b8" opacity=".44" transform="rotate(-40 17 10)"/>
+      <ellipse cx="30" cy="-22" rx="20" ry="10" fill="#ff5c9e" opacity=".40" transform="rotate(-55 30 -22)"/>
+      <ellipse cx="37" cy="-52" rx="18" ry="9" fill="#f8bbd0" opacity=".34" transform="rotate(-65 37 -52)"/>
+      <circle cx="40" cy="-80" r="4" fill="#ff85b8" opacity=".3"/>
+    </g>
+
+    <!-- Small flower — bottom right -->
+    <g transform="translate(1388,578)" opacity=".30">
+      <ellipse cx="0" cy="0" rx="14" ry="26" fill="#f8bbd0" opacity=".72"/>
+      <ellipse cx="16" cy="-4" rx="12" ry="22" fill="#ff85b8" opacity=".60" transform="rotate(32)"/>
+      <ellipse cx="-14" cy="-4" rx="12" ry="22" fill="#ff85b8" opacity=".55" transform="rotate(-32)"/>
+      <circle cx="0" cy="0" r="5.5" fill="#e8437a" opacity=".20"/>
+    </g>
+
+    <!-- Gold accent flower — mid right -->
+    <g transform="translate(1420,350)" opacity=".22">
+      <ellipse cx="0" cy="0" rx="12" ry="22" fill="#d4a96a" opacity=".7"/>
+      <ellipse cx="13" cy="-4" rx="10" ry="18" fill="#f0d5a8" opacity=".6" transform="rotate(36)"/>
+      <ellipse cx="-12" cy="-4" rx="10" ry="18" fill="#f0d5a8" opacity=".55" transform="rotate(-36)"/>
+      <circle cx="0" cy="0" r="5" fill="#c8883a" opacity=".25"/>
+    </g>
+
+    <!-- Dashed organic flow lines -->
+    <path d="M0,178 Q175,118 318,198 Q458,278 600,218" stroke="#ff5c9e" stroke-width=".7" fill="none" opacity=".09" stroke-dasharray="4,7"/>
+    <path d="M905,498 Q1058,438 1198,488 Q1338,538 1440,478" stroke="#ff5c9e" stroke-width=".7" fill="none" opacity=".08" stroke-dasharray="4,7"/>
+    <path d="M0,420 Q200,380 380,420 Q560,460 720,400" stroke="#d4a96a" stroke-width=".5" fill="none" opacity=".07" stroke-dasharray="3,9"/>
+
+    <!-- Scattered sparkle dots — pink -->
+    <circle cx="352" cy="80" r="3" fill="#ff5c9e" opacity=".17"/>
+    <circle cx="503" cy="130" r="2" fill="#ff5c9e" opacity=".13"/>
+    <circle cx="682" cy="60" r="2.5" fill="#ff85b8" opacity=".17"/>
+    <circle cx="824" cy="110" r="2" fill="#ff5c9e" opacity=".10"/>
+    <circle cx="202" cy="380" r="2" fill="#ff5c9e" opacity=".11"/>
+    <circle cx="1102" cy="380" r="2.5" fill="#ff5c9e" opacity=".13"/>
+    <circle cx="1252" cy="480" r="2" fill="#ff85b8" opacity=".15"/>
+    <circle cx="402" cy="580" r="2" fill="#ff5c9e" opacity=".10"/>
+    <circle cx="762" cy="600" r="3" fill="#ff85b8" opacity=".12"/>
+    <circle cx="600" cy="300" r="1.8" fill="#d4a96a" opacity=".18"/>
+    <circle cx="900" cy="200" r="1.5" fill="#d4a96a" opacity=".14"/>
+
+    <!-- Diamond sparkle shapes -->
+    <path d="M442,50 l5,-8 l5,8 l-5,8 z" fill="#ff5c9e" opacity=".17"/>
+    <path d="M953,70 l4,-6 l4,6 l-4,6 z" fill="#ff5c9e" opacity=".15"/>
+    <path d="M132,310 l4,-6 l4,6 l-4,6 z" fill="#ff85b8" opacity=".17"/>
+    <path d="M1382,350 l5,-7 l5,7 l-5,7 z" fill="#ff5c9e" opacity=".13"/>
+    <path d="M680,540 l3,-5 l3,5 l-3,5 z" fill="#d4a96a" opacity=".18"/>
+    <path d="M280,150 l3,-5 l3,5 l-3,5 z" fill="#ff85b8" opacity=".14"/>
+  </svg>
+
+  <div class="hero-dots"></div>
+
+   
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">The Glow Journal — Issue 12 <span class="e-dot"></span></div>
+      <h1>Skin Stories &amp;<br><em>Expert Wisdom</em></h1>
+      <p class="hero-desc">High-performance knowledge for your most luminous skin — crafted by dermatologists, estheticians, and skin scientists who genuinely care.</p>
+      <div class="hero-cta-row">
+        <button class="btn-primary" onclick="scrollToFilter()"><span>Browse Articles →</span></button>
+        <button class="btn-outline" onclick="focusSubscribe()">Subscribe Free</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card-stack">
+        <div class="hb hb-1">✦ New Issue Out Now</div>
+        <div class="hc hc-1">
+          <img src="Assets/Niacinamide Deep Dive.jfif" alt="Niacinamide">
+          <div class="hc-label"><div class="hc-label-cat">Ingredients</div><div class="hc-label-title">Niacinamide Deep Dive</div></div>
+        </div>
+        <div class="hc hc-2">
+          <img src="Assets/Morning Glow.jfif" alt="Morning Glow">
+          <div class="hc-label"><div class="hc-label-cat">Routine</div><div class="hc-label-title">5-Min Morning Glow</div></div>
+        </div>
+        <div class="hc hc-3">
+          <img src="Assets/Skincare.jfif" alt="Skincare">
+          <div class="hc-label"><div class="hc-label-cat">Skincare</div><div class="hc-label-title">The Science of Luminosity</div></div>
+        </div>
+        <div class="hb hb-2">Editor's Pick ✦</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div>Scroll</div>
+</section>
+
+<!-- FEATURED -->
+<div class="featured-wrap" id="featured-section">
+  <div class="section-eyebrow-wrap"><span class="section-eyebrow-line"></span><span class="section-eyebrow">Editor's Pick</span></div>
+  <h2 class="section-title">This Week's <em>Featured</em> Story</h2>
+  <div class="featured-card" onclick="openMo(1)">
+    <div class="fc-img">
+      <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=900&q=85" alt="Featured">
+      <div class="fc-badge">✦ Featured Article</div>
+      <button class="fc-save-btn" id="fc-save-btn" onclick="event.stopPropagation();toggleFeaturedSave()">🤍</button>
+    </div>
+    <div class="fc-content">
+      <div>
+        <div class="fc-cat">Skincare Science</div>
+        <h2 class="fc-title">The Science Behind Your Skin's Natural Luminosity</h2>
+        <p class="fc-excerpt">From ceramide barriers to hyaluronic acid reservoirs — we decode what luminosity really means at a cellular level and exactly how to amplify it.</p>
+        <div class="fc-tags"><span class="fc-tag">Ceramides</span><span class="fc-tag">Hyaluronic Acid</span><span class="fc-tag">Barrier Repair</span><span class="fc-tag">Luminosity</span></div>
+        <div class="fc-divider"></div>
+        <div class="fc-author-row">
+          <img class="fc-av" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=80&q=80" alt="">
+          <div><div class="fc-aname">Dr. Aisha Noor</div><div class="fc-arole">Lead Dermatologist</div></div>
+          <div class="fc-meta-row"><div class="fc-meta-item">⏱ 12 min read</div><div class="fc-meta-item">💗 4.2K saves</div></div>
+        </div>
+      </div>
+      <div class="fc-actions">
+        <button class="fc-btn-main" onclick="event.stopPropagation();openMo(1)">Read Full Article <span>→</span></button>
+        <button class="fc-btn-sec" onclick="event.stopPropagation();shareById(1)">↗ Share</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar" id="filter-bar">
+  <div class="filter-bar-top">
+    <div class="filter-tags" id="filterTags">
+      <button class="ftag active" data-cat="all">All Stories</button>
+      <button class="ftag" data-cat="skincare">Skincare</button>
+      <button class="ftag" data-cat="ingredients">Ingredients</button>
+      <button class="ftag" data-cat="routine">Routines</button>
+      <button class="ftag" data-cat="lifestyle">Lifestyle</button>
+      <button class="ftag" data-cat="reviews">Reviews</button>
+      <button class="ftag" data-cat="treatments">Treatments</button>
+    </div>
+  </div>
+  <div class="filter-bar-bottom">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="results-count" id="resultsCount">57 articles</span>
+      <select class="sort-select" id="sortSelect" onchange="applySort()">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+        <option value="popular">Most Popular</option>
+        <option value="quick">Quickest Read</option>
+      </select>
+    </div>
+    <div class="filter-bar-right">
+      <div class="search-wrap">
+        <span class="search-ico">🔍</span>
+        <input type="text" class="search-inp" id="searchInput" placeholder="Search articles…">
+        <button class="search-clear-btn" id="clearBtn" onclick="clearSearch()">✕</button>
+      </div>
+      <div class="view-toggle">
+        <button class="vt-btn active" id="gridBtn" onclick="setView('grid')">⊞</button>
+        <button class="vt-btn" id="listBtn" onclick="setView('list')">☰</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BLOG LAYOUT -->
+<div class="blog-layout" id="blog-main">
+  <div>
+    <div class="grid-label-row">
+      <span class="grid-label-text" id="gridLabel">Showing all articles</span>
+      <div class="view-toggle">
+        <button class="vt-btn active" id="gridBtn2" onclick="setView('grid')">⊞</button>
+        <button class="vt-btn" id="listBtn2" onclick="setView('list')">☰</button>
+      </div>
+    </div>
+    <div class="grid-3" id="blogGrid"></div>
+    <div class="pag" id="pagination"></div>
+    <div class="ymlike-section" id="ymlike">
+      <div class="ymlike-eyebrow">Keep Reading</div>
+      <div class="ymlike-title">You Might Also <em>Like</em></div>
+      <div class="ymlike-grid" id="ymlikeGrid"></div>
+    </div>
+  </div>
+  <aside class="sidebar">
+
+    <div class="spin-widget" id="spinWidget">
+ 
+  <!-- Header -->
+  <div class="spin-widget-header">
+    <div class="spin-widget-eyebrow">Tonight's Pick</div>
+    <div class="spin-widget-title">What should I<br><em>read right now?</em></div>
+  </div>
+ 
+  <!-- Vibe selector -->
+  <div class="spin-vibes">
+    <div class="spin-vibes-label">My skin is feeling…</div>
+    <div class="spin-vibe-row">
+      <button class="spin-vibe-btn sv-active" data-vibe="glow">✨ I want to glow</button>
+      <button class="spin-vibe-btn" data-vibe="breakout">😤 Breaking out</button>
+    </div>
+    <div class="spin-vibe-row">
+      <button class="spin-vibe-btn" data-vibe="dry">💧 Dry & tight</button>
+      <button class="spin-vibe-btn" data-vibe="lazy">🛁 Lazy skin day</button>
+    </div>
+    <div class="spin-vibe-row">
+      <button class="spin-vibe-btn" data-vibe="antiage">🌿 Anti-aging focus</button>
+    </div>
+  </div>
+ 
+  <!-- Reveal area -->
+  <div class="spin-reveal" id="spinReveal">
+ 
+    <!-- Idle state (shown before first spin) -->
+    <div class="spin-idle" id="spinIdle">
+      <div class="spin-idle-icon">✦</div>
+      <div class="spin-idle-text">Pick your vibe above and let us find your perfect article</div>
+    </div>
+ 
+    <!-- Spinning state -->
+    <div class="spin-overlay" id="spinOverlay">
+      <div class="spin-ring"></div>
+      <div class="spin-overlay-text">Finding your perfect read…</div>
+    </div>
+ 
+    <!-- Result card -->
+    <div class="spin-card" id="spinCard" onclick="spinOpenArticle()">
+      <div class="spin-card-img-wrap">
+        <img id="spin-img" src="" alt="">
+        <div class="spin-card-cat-badge" id="spin-cat"></div>
+        <div class="spin-card-time-badge" id="spin-time-badge"></div>
+      </div>
+      <div class="spin-card-inner">
+        <div class="spin-card-title" id="spin-title"></div>
+        <div class="spin-card-excerpt" id="spin-excerpt"></div>
+        <div class="spin-card-meta">
+          <span class="spin-card-meta-item" id="spin-author"></span>
+          <span class="spin-meta-dot"></span>
+          <span class="spin-card-meta-item" id="spin-read"></span>
+          <span class="spin-meta-dot"></span>
+          <span class="spin-card-meta-item" id="spin-saves"></span>
+        </div>
+        <div class="spin-card-actions">
+          <button class="spin-read-btn" onclick="event.stopPropagation();spinOpenArticle()">Read Article →</button>
+          <button class="spin-again-btn" onclick="event.stopPropagation();doSpin()">↺ Again</button>
+        </div>
+      </div>
+    </div>
+ 
+  </div>
+ 
+  <!-- Main spin button -->
+  <div class="spin-trigger-wrap" id="spinTriggerWrap">
+    <button class="spin-trigger-btn" onclick="doSpin()">
+      <span class="spin-trigger-icon">✦</span>
+      <span>Spin for My Article</span>
+    </button>
+  </div>
+ 
+  <!-- Time of day strip -->
+  <div class="spin-time-strip">
+    <div class="spin-time-dot"></div>
+    <div class="spin-time-text" id="spinTimeText"></div>
+  </div>
+ 
+</div>
+
+
+    <div class="sw">
+      <div class="sw-title">📖 The Journal</div>
+      <div class="aj-icon">✦</div>
+      <p class="aj-text">The Glow Journal is Aura Essenceeditorial home — expert skincare wisdom, ingredient deep-dives, honest reviews, and rituals that actually work.</p>
+      <button class="aj-btn" onclick="focusSubscribe()">Subscribe Free →</button>
+    </div>
+    <div class="sw">
+      <div class="sw-title">🔥 Trending Now</div>
+      <div id="sw-trending"></div>
+    </div>
+    <div class="sw-nl">
+      <div class="sw-nl-title">Stay Glowing 🌸</div>
+      <div class="sw-nl-desc">Weekly skin wisdom, exclusive drops, and your personalised glow report — every Sunday.</div>
+      <input type="email" class="sw-nl-inp" id="nl-email" placeholder="your@email.com">
+      <button class="sw-nl-btn" onclick="subscribeNL()">Subscribe — It's Free →</button>
+    </div>
+    <!-- <div class="sw">
+      <div class="sw-title">👩‍⚕️ Expert Spotlight</div>
+      <div class="author-card">
+        <img class="author-card-img" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=200&q=80" alt="">
+        <div class="author-card-name">Dr. Aisha Noor</div>
+        <div class="author-card-role">Lead Dermatologist</div>
+        <div class="author-card-bio">Board-certified dermatologist with 14 years of experience specialising in barrier repair, hyperpigmentation, and evidence-based skincare formulation.</div>
+        <div class="author-stats">
+          <div class="as"><div class="as-n">45</div><div class="as-l">Articles</div></div>
+          <div class="as"><div class="as-n">98%</div><div class="as-l">Helpful</div></div>
+          <div class="as"><div class="as-n">18K</div><div class="as-l">Readers</div></div>
+        </div>
+        <button class="follow-btn" id="followBtn" onclick="toggleFollow()">+ Follow Expert</button>
+      </div>
+    </div> -->
+    <div class="sw">
+      <div class="sw-title">📈 Most Read</div>
+      <div id="mostRead"></div>
+    </div>
+    <div class="sw">
+      <div class="sw-title">🏷 Browse Topics</div>
+      <div class="tags-cloud" id="tagsCloud"></div>
+    </div>
+  </aside>
+</div>
+
+<!-- GLOW TRACKER -->
+<section class="glow-tracker-section" id="glow-tracker">
+  <div class="glow-tracker-wrap">
+    <div class="gt-header">
+      <div class="gt-header-left">
+        <div class="gt-eyebrow">Daily Wellness</div>
+        <div class="gt-title">Your Skin <em>Glow Tracker</em></div>
+      </div>
+      <div class="gt-streak"><span>🔥</span> <span id="gt-streak-count">0</span> day streak</div>
+    </div>
+    <div class="gt-body">
+      <div class="gt-grid">
+
+        <!-- LEFT: inputs -->
+        <div>
+          <div class="gt-stats">
+            <div class="gt-stat">
+              <div class="gt-stat-val" id="gt-water-disp">0</div>
+              <div class="gt-stat-label">Glasses</div>
+            </div>
+            <div class="gt-stat">
+              <div class="gt-stat-val" id="gt-sleep-disp">0</div>
+              <div class="gt-stat-label">Hrs Sleep</div>
+            </div>
+            <div class="gt-stat">
+              <div class="gt-stat-val" id="gt-done-disp">--</div>
+              <div class="gt-stat-label">Routine</div>
+            </div>
+          </div>
+
+          <div class="gt-fields">
+            <div class="gt-field">
+              <label>Glasses of water</label>
+              <input type="number" id="gt-water" min="0" max="20" value="0" placeholder="0" oninput="gtUpdateDisplays()">
+            </div>
+            <div class="gt-field">
+              <label>Hours of sleep</label>
+              <input type="number" id="gt-sleep" min="0" max="12" step="0.5" value="0" placeholder="0" oninput="gtUpdateDisplays()">
+            </div>
+          </div>
+
+          <div class="gt-toggles">
+            <div class="gt-toggle-row">
+              <div class="gt-toggle-info">
+                <div class="gt-toggle-name">Completed skincare routine?</div>
+                <div class="gt-toggle-sub">AM + PM counts as full</div>
+              </div>
+              <button class="gt-tog" id="gt-tog-routine" onclick="gtToggle('routine')"><div class="gt-tog-knob"></div></button>
+            </div>
+            <div class="gt-toggle-row">
+              <div class="gt-toggle-info">
+                <div class="gt-toggle-name">Applied SPF today?</div>
+                <div class="gt-toggle-sub">Sunscreen is non-negotiable ☀️</div>
+              </div>
+              <button class="gt-tog" id="gt-tog-spf" onclick="gtToggle('spf')"><div class="gt-tog-knob"></div></button>
+            </div>
+            <div class="gt-toggle-row">
+              <div class="gt-toggle-info">
+                <div class="gt-toggle-name">Drank green tea or antioxidants?</div>
+                <div class="gt-toggle-sub">Fights free radicals from inside</div>
+              </div>
+              <button class="gt-tog" id="gt-tog-tea" onclick="gtToggle('tea')"><div class="gt-tog-knob"></div></button>
+            </div>
+          </div>
+
+          <button class="gt-log-btn" onclick="gtLog()">✦ Log Today's Habits</button>
+        </div>
+
+        <!-- RIGHT: chart + score -->
+        <div class="gt-right">
+          <div class="gt-week-label">This week's glow log</div>
+          <div class="gt-bars" id="gt-bars"></div>
+
+          <div class="gt-score-card">
+            <div class="gt-score-row">
+              <div>
+                <div class="gt-score-title">Weekly Glow Score</div>
+                <div class="gt-score-sub" id="gt-score-sub">Log habits to build your score</div>
+              </div>
+              <div class="gt-score-num" id="gt-score-num">--</div>
+            </div>
+            <div class="gt-score-bar-bg"><div class="gt-score-bar-fill" id="gt-score-bar" style="width:0%"></div></div>
+            <div class="gt-score-tip" id="gt-score-tip">Start logging daily to see your personalised glow tips here.</div>
+          </div>
+
+          <div class="gt-tip-card">
+            <div class="gt-tip-eyebrow">✦ Today's Glow Tip</div>
+            <div class="gt-tip-text" id="gt-daily-tip">Loading your tip...</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHIVE -->
+<section class="archive-section">
+  <div class="archive-inner">
+    <div class="archive-header">
+      <div>
+        <div class="section-eyebrow-wrap"><span class="section-eyebrow-line"></span><span class="section-eyebrow">Don't Miss These</span></div>
+        <h2 class="section-title" style="margin-bottom:0">From the <em>Archive</em></h2>
+      </div>
+      <!-- <button class="archive-all-btn" onclick="clearAll()">View All Articles →</button> -->
+    </div>
+    <div class="archive-grid" id="archiveGrid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-top-inner">
+      <div>
+        <img src="Assets/AURA LOGO (1).png" alt="" class="logo">
+        <p class="footer-desc">Crafting botanical science to reveal your skin's natural luminosity. Where dermatology meets artistry — because your skin deserves both.</p>
+
+      </div>
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <ul class="footer-links-list">
+          <li><a href="products.html"><span class="fl-icon">›</span>All Products</a></li>
+          <li><a href="products.html"><span class="fl-icon">›</span>New Arrivals</a></li>
+          <li><a href="products.html"><span class="fl-icon">›</span>Best Sellers</a></li>
+          <li><a href="products.html"><span class="fl-icon">›</span>Face Care</a></li>
+          <li><a href="products.html"><span class="fl-icon">›</span>Hair Care</a></li>
+          <li><a href="products.html"><span class="fl-icon">›</span>Fragrance</a></li>
+          <!-- <li><a href="products.html"><span class="fl-icon">›</span>Gift Sets</a></li> -->
+          <!-- <li><a href="products.html"><span class="fl-icon">›</span>Bundles</a></li> -->
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Help &amp; Info</div>
+        <ul class="footer-links-list">
+          <li><a href="about.html"><span class="fl-icon">›</span>About Us</a></li>
+          <li><a href="products.html"><span class="fl-icon">›</span>Our Ingredients</a></li>
+          <!-- <li><a href="#"><span class="fl-icon">›</span>Sustainability</a></li> -->
+          <li><a href="Order Process.html"><span class="fl-icon">›</span>Track Your Order</a></li>
+          <!-- <li><a href="#"><span class="fl-icon">›</span>Shipping Policy</a></li> -->
+          <!-- <li><a href="#"><span class="fl-icon">›</span>Returns &amp; Refunds</a></li> -->
+          <!-- <li><a href="#"><span class="fl-icon">›</span>FAQs</a></li> -->
+          <!-- <li><a href="#"><span class="fl-icon">›</span>Careers</a></li> -->
+
+        </ul>
+
+        <ul class="footer-links-list">
+            <li><a href="Blog.html" onclick="clearAll()"><span class="fl-icon">›</span>All Articles</a></li>
+            <li><a href="index.html" onclick="event.preventDefault();document.querySelector('[data-cat=skincare]').click()"><span class="fl-icon">›</span>Skincare</a></li>
+            <li><a href="products.html" onclick="event.preventDefault();document.querySelector('[data-cat=ingredients]').click()"><span class="fl-icon">›</span>Ingredients</a></li>
+            <li><a href="Blog.html" onclick="event.preventDefault();document.querySelector('[data-cat=reviews]').click()"><span class="fl-icon">›</span>Reviews</a></li>
+          </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact Us</div>
+        <div class="footer-contact-item"><span class="fi-icon">📍</span><span>123 Glow Street, Beauty District,<br>Karachi, Pakistan</span></div>
+        <div class="footer-contact-item"><span class="fi-icon">📞</span><a href="tel:+92300000000">+92 300 000 0000</a></div>
+        <div class="footer-contact-item"><span class="fi-icon">✉️</span><a href="mailto:hello@auraessence.pk">hello@auraessence.pk</a></div>
+        <div class="footer-contact-item"><span class="fi-icon">🕐</span><span>Mon – Sat: 9am – 6pm PKT</span></div>
+        <div style="margin-top:20px">
+          <div class="footer-col-title">The Glow Journal</div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <div class="footer-copy">© 2026 Aura Essence. All Rights Reserved.</div>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Sitemap</a>
+      </div>
+      <div class="footer-made">Designed by Alina Goli</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ══ GLOW TRACKER ══
+const GT_DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const GT_TIPS = [
+  'Drinking <strong>8+ glasses of water</strong> daily boosts skin plumpness by up to 30% within a week.',
+  'Apply SPF <strong>30 minutes before</strong> sun exposure — not when you\'re already outside.',
+  '<strong>7-9 hours of sleep</strong> is when your skin produces collagen and repairs daily damage.',
+  'Green tea contains <strong>EGCG</strong>, a powerful antioxidant that reduces inflammation and redness.',
+  'Never skip your <strong>PM routine</strong> — nighttime is when active ingredients penetrate deepest.',
+  'Silk pillowcases reduce <strong>friction and moisture loss</strong> by up to 40% compared to cotton.',
+  'Consistency beats perfection. <strong>A simple routine every day</strong> beats an elaborate one twice a week.',
+];
+
+let gtState = { routine: false, spf: false, tea: false };
+let gtWeekData = JSON.parse(localStorage.getItem('ae_glow_week') || '[0,0,0,0,0,0,0]');
+let gtStreak = parseInt(localStorage.getItem('ae_glow_streak') || '0');
+
+function gtUpdateDisplays() {
+  const w = parseInt(document.getElementById('gt-water').value) || 0;
+  const s = parseFloat(document.getElementById('gt-sleep').value) || 0;
+  document.getElementById('gt-water-disp').textContent = w;
+  document.getElementById('gt-sleep-disp').textContent = s;
+}
+
+function gtToggle(key) {
+  gtState[key] = !gtState[key];
+  const btn = document.getElementById('gt-tog-' + key);
+  btn.classList.toggle('on', gtState[key]);
+  document.getElementById('gt-done-disp').textContent = gtState.routine ? 'Yes ✓' : '--';
+}
+
+function gtCalcScore(water, sleep, routine, spf, tea) {
+  let s = 0;
+  s += Math.min(water / 8, 1) * 30;
+  s += Math.min(sleep / 8, 1) * 25;
+  if (routine) s += 25;
+  if (spf) s += 15;
+  if (tea) s += 5;
+  return Math.round(s);
+}
+
+function gtLog() {
+  const w = parseInt(document.getElementById('gt-water').value) || 0;
+  const sl = parseFloat(document.getElementById('gt-sleep').value) || 0;
+  const score = gtCalcScore(w, sl, gtState.routine, gtState.spf, gtState.tea);
+  const today = new Date().getDay();
+  const idx = today === 0 ? 6 : today - 1;
+  gtWeekData[idx] = score;
+  if (score > 0) { gtStreak++; } else { gtStreak = 0; }
+  localStorage.setItem('ae_glow_week', JSON.stringify(gtWeekData));
+  localStorage.setItem('ae_glow_streak', gtStreak);
+  document.getElementById('gt-streak-count').textContent = gtStreak;
+  gtRenderBars();
+  gtUpdateScore();
+  showToast('🌸 Logged! Your glow score updated!');
+}
+
+function gtRenderBars() {
+  const container = document.getElementById('gt-bars');
+  const max = Math.max(...gtWeekData, 1);
+  container.innerHTML = gtWeekData.map((v, i) => `
+    <div class="gt-bar-wrap">
+      <div class="gt-bar-score">${v > 0 ? v : ''}</div>
+      <div class="gt-bar-bg">
+        <div class="gt-bar-fill" style="height:${Math.round(v / max * 100)}%"></div>
+      </div>
+      <div class="gt-bar-day">${GT_DAYS[i]}</div>
+    </div>`).join('');
+}
+
+function gtUpdateScore() {
+  const logged = gtWeekData.filter(v => v > 0);
+  if (!logged.length) return;
+  const avg = Math.round(logged.reduce((a, b) => a + b, 0) / logged.length);
+  document.getElementById('gt-score-num').textContent = avg;
+  document.getElementById('gt-score-bar').style.width = avg + '%';
+  document.getElementById('gt-score-sub').textContent = `Based on ${logged.length} day${logged.length > 1 ? 's' : ''} this week`;
+  const tips = {
+    low: 'Hydrate more and aim for 7+ hours of sleep — your skin will visibly thank you within days.',
+    mid: 'Good momentum! Adding SPF daily will push your score — and your skin — to the next level.',
+    high: 'Your skin is thriving on your consistency. Keep this routine and watch the glow compound! ✨'
+  };
+  document.getElementById('gt-score-tip').textContent = avg < 40 ? tips.low : avg < 70 ? tips.mid : tips.high;
+}
+
+function gtSetDailyTip() {
+  const day = new Date().getDay();
+  document.getElementById('gt-daily-tip').innerHTML = GT_TIPS[day];
+}
+
+// Init
+document.getElementById('gt-streak-count').textContent = gtStreak;
+gtRenderBars();
+gtUpdateScore();
+gtSetDailyTip();
+/*  Hamburger Menu */
+const hamburger = document.querySelector('.hamburger');
+const navlinks = document.querySelector('.navlinks');
+
+if (hamburger && navlinks) {
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    navlinks.classList.toggle('open');
+  });
+
+  navlinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      navlinks.classList.remove('open');
+    });
+  });
+}
+  
+//* ── CURSOR (matched to homepage) ── */
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+});
+(function animRing() {
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    cursorRing.style.left = rx + 'px'; cursorRing.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+})();
+
+// Add hover effect to interactive elements
+document.querySelectorAll('a,button,.card,.featured-card,.ftag,.tc-tag,.pag-btn,.nav-links a,.nav-icon-btn,.nav-cta,.fc-save-btn,.card-save,.c-share,.c-link,.modal-close,.m-act-btn,.follow-btn,.sw-trend-item,.most-read-item,.arc-card,.ym-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.classList.add('hovered'); cursorRing.classList.add('hovered'); });
+    el.addEventListener('mouseleave', () => { cursor.classList.remove('hovered'); cursorRing.classList.remove('hovered'); });
+});
+// TOAST
+function showToast(msg){const c=document.getElementById('toast-container');const t=document.createElement('div');t.className='toast';t.innerHTML=`<span>${msg}</span>`;c.appendChild(t);setTimeout(()=>{t.style.animation='toastOut .35s var(--spring) forwards';setTimeout(()=>t.remove(),350)},2800)}
+
+// SCROLL
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY,dH=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('rp').style.width=(dH>0?s/dH*100:0)+'%';
+  document.getElementById('navbar').classList.toggle('scrolled',s>40);
+  document.getElementById('btt').classList.toggle('vis',s>400);
+});
+function scrollToFilter(){document.getElementById('filter-bar').scrollIntoView({behavior:'smooth'})}
+function focusSubscribe(){document.getElementById('nl-email').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>document.getElementById('nl-email').focus(),400)}
+
+// DATA
+const AV1='https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=80&q=80';
+const AV2='https://images.unsplash.com/photo-1580489944761-15a19d654956?w=80&q=80';
+const AV3='https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=80&q=80';
+const BLOGS=[
+  {id:1,cat:'skincare',title:"The Science Behind Your Skin's Natural Luminosity",excerpt:"From ceramide barriers to hyaluronic acid reservoirs — we decode what luminosity really means at a cellular level and how to amplify it every day.",author:'Dr. Aisha Noor',role:'Dermatologist',date:'Apr 20, 2025',read:12,saves:4200,img:'https://i.pinimg.com/736x/cd/c3/fe/cdc3fe8cf0cfe1e6180811f190f61218.jpg',av:AV1,tags:['Ceramides','Luminosity'],content:'<p>The secret to luminous skin isn\'t a single product — it\'s understanding the biology of your skin barrier. Your skin is composed of 17–20 layers of dead cells held together by lipid mortar: ceramides, cholesterol, and fatty acids in a precise ratio.</p><p>Hyaluronic acid, produced naturally in the dermis, holds up to 1,000 times its weight in water. As production declines with age, the dermis literally deflates, reducing that inner luminosity characteristic of youthful skin.</p><p><strong>The solution:</strong> ceramide-rich moisturizers, multi-molecular hyaluronic acid, and <em>vitamin C at 10–15% L-ascorbic acid</em> to stimulate collagen and scavenge free radicals.</p>'},
+  {id:2,cat:'skincare',title:'Glass Skin: The Complete 30-Day Korean Protocol',excerpt:'The viral glass skin trend is achievable — if you know exactly which steps to follow in what order. We built the definitive week-by-week guide.',author:'Dr. Aisha Noor',role:'Dermatologist',date:'Mar 20, 2025',read:12,saves:6800,img:'https://i.pinimg.com/736x/ac/e4/fa/ace4fa296448fa841811a73c1a6449df.jpg',av:AV1,tags:['Glass Skin','K-Beauty'],content:'<p>Glass skin — the ultra-smooth, poreless, radiant skin aesthetic from K-beauty culture — is not a myth. Week 1: barrier repair only. Week 2: hydration layering. Week 3: brightening actives. Week 4: maintenance.</p>'},
+  {id:3,cat:'skincare',title:'The Ceramide Bible: Everything You Need to Know',excerpt:"Your skin produces ceramides naturally — but aging, harsh cleansers, and environmental stress deplete them rapidly. Here's exactly how to replenish them.",author:'Dr. Aisha Noor',role:'Dermatologist',date:'Apr 1, 2025',read:10,saves:2600,img:'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=700&q=80',av:AV1,tags:['Ceramides','Barrier Repair'],content:'<p>Ceramides make up approximately 50% of the skin\'s lipid matrix. When levels drop, the barrier becomes porous: moisture escapes and irritants enter freely. Look for formulas with ceramides NP, AP, and EOP.</p>'},
+  {id:4,cat:'skincare',title:'SPF 101: Why You\'re Probably Applying It Wrong',excerpt:'Sunscreen is non-negotiable. But most people apply far too little, skip reapplication, and choose the wrong formula entirely.',author:'Dr. Aisha Noor',role:'Dermatologist',date:'Mar 5, 2025',read:8,saves:3900,img:'https://i.pinimg.com/736x/36/1a/e1/361ae10bac99d7624b6a0072066bd460.jpg',av:AV1,tags:['SPF','Sun Protection'],content:'<p>Clinical studies show most people apply only 20–25% of the recommended SPF amount — meaning your SPF 50 is functioning closer to SPF 6. The standard is ¼ teaspoon for the face and neck alone.</p>'},
+  {id:5,cat:'skincare',title:'Skin Barrier Repair: The 7-Day Reset Protocol',excerpt:'Disrupted skin barrier? This 7-day protocol strips everything back to basics and systematically rebuilds your skin from the inside out.',author:'Sara Malik',role:'Esthetician',date:'Feb 18, 2025',read:9,saves:2100,img:'https://i.pinimg.com/736x/f6/f5/9e/f6f59ed0d0b12444f20fc57e7dd1e8ce.jpg',av:AV2,tags:['Barrier Repair','Ceramides'],content:'<p>Day 1–3: strip to three products — gentle cleanser, ceramide moisturizer, SPF. No actives. Day 4–7: add centella asiatica. By day 7, most barrier disruptions resolve enough to reintroduce actives slowly.</p>'},
+  {id:6,cat:'skincare',title:'Hyperpigmentation: A Comprehensive Treatment Guide',excerpt:'Dark spots, melasma, post-inflammatory marks — they look similar but require completely different approaches.',author:'Dr. Aisha Noor',role:'Dermatologist',date:'Jan 30, 2025',read:14,saves:4500,img:'https://i.pinimg.com/736x/9a/ba/3a/9aba3a48c573af658d89f9c4007d9414.jpg',av:AV1,tags:['Hyperpigmentation','Vitamin C'],content:'<p>Sun damage responds to vitamin C, alpha arbutin, and AHAs. Melasma needs azelaic acid, tranexamic acid, and mandatory SPF 50+ daily. PIH from acne heals with time, accelerated by niacinamide.</p>'},
+  {id:37,cat:'skincare',title:'Rosacea-Proof Skincare: A Dermatologist\'s Blueprint',excerpt:'Rosacea flares are triggered by heat, actives, and hidden irritants. Here\'s how to rebuild your regimen from scratch.',author:'Dr. Aisha Noor',role:'Dermatologist',date:'Apr 25, 2025',read:11,saves:3100,img:'https://i.pinimg.com/736x/b3/ef/22/b3ef225d84773509c13ef595e0e6c01c.jpg',av:AV1,tags:['Rosacea','Sensitive Skin'],content:'<p>The rosacea blueprint: fragrance-free gentle cleanser, azelaic acid (clinically proven to reduce redness), mineral SPF 50+, and a ceramide moisturizer. Avoid niacinamide above 5% until flares are controlled.</p>'},
+  {id:38,cat:'skincare',title:'Acne Mapping: What Your Breakouts Are Trying to Tell You',excerpt:'Chin acne, forehead acne, and cheek breakouts often have completely different root causes. Learning to read the map changes everything.',author:'Dr. Aisha Noor',role:'Dermatologist',date:'Apr 22, 2025',read:8,saves:2700,img:'https://i.pinimg.com/736x/05/fb/37/05fb371248cb2e4d94be71009bf29b8f.jpg',av:AV1,tags:['Acne','Skincare'],content:'<p>Forehead acne is often linked to haircare products. Chin and jawline acne is hormonal. Cheek acne is most often caused by phone screens, pillowcases, or hands touching the face.</p>'},
+  {id:39,cat:'skincare',title:'Winter Skin Survival Guide',excerpt:'Cold air, indoor heating, and wind are a triple threat to your skin barrier. This seasonal routine keeps your glow all winter.',author:'Sara Malik',role:'Esthetician',date:'Apr 18, 2025',read:7,saves:1900,img:'https://i.pinimg.com/736x/7d/df/21/7ddf216e97ae06531155b33adad1b141.jpg',av:AV2,tags:['Barrier Repair','Hydration'],content:'<p>Winter humidity levels indoors can drop to 10–20%. Switch from gel to cream cleanser, add a facial oil, upgrade to a richer barrier cream with ceramides and shea butter, and use a humidifier.</p>'},
+  {id:7,cat:'ingredients',title:'Retinol vs Bakuchiol: The Definitive 2025 Verdict',excerpt:'The plant-based alternative is everywhere. But does bakuchiol actually deliver results or is it just beautifully packaged marketing?',author:'Dr. Aisha Noor',role:'Dermatologist',date:'Apr 15, 2025',read:9,saves:3100,img:'https://i.pinimg.com/1200x/69/49/e5/6949e5f509cadf7d745b963ca85e12af.jpg',av:AV1,tags:['Retinol','Anti-Aging'],content:'<p>Retinol is the gold standard — decades of clinical research. Bakuchiol shows comparable results with fewer side effects. <strong>Verdict:</strong> sensitive types start with bakuchiol. For maximum results, combine both.</p>'},
+  {id:8,cat:'ingredients',title:'Niacinamide: The Multitasking Miracle Molecule',excerpt:'It fades spots. Shrinks pores. Balances oil. Strengthens the barrier. How does one ingredient do all of this?',author:'Dr. Aisha Noor',role:'Dermatologist',date:'Apr 8, 2025',read:7,saves:3700,img:'https://i.pinimg.com/736x/bc/e0/4e/bce04e52523b3059cd86aa6fdec227b9.jpg',av:AV1,tags:['Niacinamide','Vitamin B3'],content:'<p>Niacinamide — vitamin B3 — is arguably the most versatile active. At 5%, reduces hyperpigmentation. At 2–4%, minimizes pore appearance. At any concentration, synthesizes ceramides and supports barrier health.</p>'},
+  {id:9,cat:'ingredients',title:'Hyaluronic Acid: Are You Using It All Wrong?',excerpt:'HA is everywhere. But applied incorrectly, it can actually dehydrate skin. The molecular weight debate explained.',author:'Sara Malik',role:'Esthetician',date:'Mar 25, 2025',read:8,saves:2900,img:'https://i.pinimg.com/736x/51/cc/dd/51ccdd79a8d5af72e32555b14119474d.jpg',av:AV2,tags:['Hyaluronic Acid','Hydration'],content:'<p>HA on dry skin in low humidity can pull moisture from deeper skin layers. Apply to slightly damp skin, then seal with moisturizer within 60 seconds. Multi-molecular formulas work at every skin depth.</p>'},
+  {id:10,cat:'ingredients',title:'AHAs vs BHAs: Which Exfoliant Does Your Skin Need?',excerpt:'Both remove dead skin cells — but they work in completely different ways on different skin types.',author:'Dr. Meera Patel',role:'Skin Researcher',date:'Mar 10, 2025',read:7,saves:2400,img:'https://i.pinimg.com/1200x/17/0e/78/170e78bf88b295bd265fba8d7181a287.jpg',av:AV3,tags:['AHA/BHA','Exfoliation'],content:'<p>AHAs are water-soluble — ideal for dry and mature skin. BHAs are oil-soluble, penetrating pores — the choice for oily and acne-prone skin. Start at lowest concentration, max 3x per week.</p>'},
+  {id:11,cat:'ingredients',title:'Peptides: The Underrated Anti-Aging Powerhouses',excerpt:'While retinol gets all the attention, peptides are quietly doing the heavy lifting in the best anti-aging formulations.',author:'Dr. Meera Patel',role:'Skin Researcher',date:'Feb 28, 2025',read:8,saves:1900,img:'https://i.pinimg.com/736x/db/67/9d/db679d74f64d3dcc30c345059bf7cc30.jpg',av:AV3,tags:['Peptides','Anti-Aging'],content:'<p>Peptides signal the skin to produce more collagen (matrixyl), inhibit muscle contractions (argireline), or support wound healing (copper peptides). Zero irritation — safe for every skin type.</p>'},
+  {id:12,cat:'ingredients',title:'Vitamin C Serum Guide: Forms, Percentages & Storage',excerpt:'L-ascorbic acid. Ascorbyl glucoside. Sodium ascorbyl phosphate. Which form actually works?',author:'Sara Malik',role:'Esthetician',date:'Feb 10, 2025',read:11,saves:3300,img:'https://i.pinimg.com/736x/66/b1/84/66b184dc7757366ddbdbd253c6e500c4.jpg',av:AV2,tags:['Vitamin C','Antioxidants'],content:'<p>L-ascorbic acid is the only form with robust clinical evidence — but it oxidizes quickly. Store in dark glass, refrigerated, use within 3 months. When your serum turns orange, it\'s no longer effective.</p>'},
+  {id:40,cat:'ingredients',title:'Azelaic Acid: The Underrated Multitasker',excerpt:'Azelaic acid treats acne, rosacea, hyperpigmentation, and even melasma — often better than more famous alternatives.',author:'Dr. Meera Patel',role:'Skin Researcher',date:'Apr 26, 2025',read:8,saves:2200,img:'https://i.pinimg.com/736x/98/48/e7/9848e7eb81d73837fe76a5e42977a3b6.jpg',av:AV3,tags:['Azelaic Acid','Hyperpigmentation'],content:'<p>Azelaic acid inhibits tyrosinase responsible for melanin production, kills acne bacteria, and reduces inflammation. At 10% OTC it\'s highly effective. Safe for pregnant women and sensitive skin.</p>'},
+  {id:41,cat:'ingredients',title:'Centella Asiatica: The Calming Hero Ingredient',excerpt:'Cica is the buzzy term. But what exactly is centella asiatica doing in your serum?',author:'Sara Malik',role:'Esthetician',date:'Apr 21, 2025',read:6,saves:1800,img:'https://i.pinimg.com/736x/4c/3f/fb/4c3ffb7eb2f4c1e46f6f680a42a60a7b.jpg',av:AV2,tags:['Centella','Barrier Repair'],content:'<p>Centella contains asiaticoside, madecassoside, and madecassic acid — stimulating collagen synthesis, reducing inflammation, and accelerating wound healing. The ideal post-procedure recovery ingredient.</p>'},
+  {id:42,cat:'ingredients',title:'The Truth About Collagen Supplements for Skin',excerpt:'The global collagen supplement market is worth billions. But does ingesting collagen actually reach your skin?',author:'Dr. Aisha Noor',role:'Dermatologist',date:'Apr 16, 2025',read:9,saves:2500,img:'https://i.pinimg.com/736x/a2/d0/83/a2d0830a3eb8cd4f997e41d8fcf4ebfc.jpg',av:AV1,tags:['Collagen','Anti-Aging'],content:'<p>Digested collagen doesn\'t travel intact — but hydrolyzed collagen peptides may signal fibroblasts to produce more collagen. Studies show measurable improvement in elasticity with 2.5–10g daily over 8–12 weeks.</p>'},
+  {id:13,cat:'routine',title:'Your Perfect 5-Minute Morning Routine',excerpt:'Three products, five minutes, and skin that looks like you slept perfectly — no compromise, no shortcuts.',author:'Sara Malik',role:'Esthetician',date:'Apr 12, 2025',read:5,saves:2800,img:'https://i.pinimg.com/736x/29/a1/e7/29a1e721ad649f917a9814da40f37e79.jpg',av:AV2,tags:['Morning Routine','SPF'],content:'<p>Step 1: gentle gel cleanser. Step 2: vitamin C serum. Step 3: SPF 50 moisturizer. Three products, five minutes. Antioxidant protection, UV defense, and hydration — done.</p>'},
+  {id:14,cat:'routine',title:'The Night Routine That Works While You Sleep',excerpt:'Growth hormone peaks between 11pm and 2am. Your skin repairs itself while you dream.',author:'Sara Malik',role:'Esthetician',date:'Mar 28, 2025',read:8,saves:2200,img:'https://i.pinimg.com/736x/4c/34/6d/4c346d1342c9a754e88d33b3abab1482.jpg',av:AV2,tags:['Night Routine','Retinol'],content:'<p>Skin cell turnover is 8x faster at night. Apply actives like retinol and AHAs at night — skin permeability increases naturally. Finish with an occlusive moisturizer to trap actives against your skin.</p>'},
+  {id:15,cat:'routine',title:'How to Layer Skincare: The Right Order, Explained',excerpt:'You\'ve got the right products — but are you applying them in the right order?',author:'Sara Malik',role:'Esthetician',date:'Mar 1, 2025',read:6,saves:3400,img:'https://i.pinimg.com/1200x/1f/04/e9/1f04e97f2ab948322027a589c9db7015.jpg',av:AV2,tags:['Layering','Routine'],content:'<p>Apply from thinnest to thickest consistency. The one exception: SPF always goes last in the morning — applying anything on top of SPF reduces its efficacy by up to 70%.</p>'},
+  {id:16,cat:'routine',title:'The Double Cleanse: Why One Wash Isn\'t Enough',excerpt:'If you wear SPF, a single cleanser at night is leaving residue that silently ages your skin overnight.',author:'Sara Malik',role:'Esthetician',date:'Feb 14, 2025',read:6,saves:1800,img:'https://i.pinimg.com/236x/c5/dd/ff/c5ddff77b2968ff72ade82aa578d65d2.jpg',av:AV2,tags:['Cleansing','Routine'],content:'<p>SPF is water-resistant — a single water-based cleanser cannot fully remove it. First cleanse with an oil-based cleanser to dissolve SPF and makeup. Second cleanse removes remaining residue.</p>'},
+  {id:17,cat:'routine',title:'Slugging: The Dermatologist\'s Full Verdict',excerpt:'Covering your face in petroleum jelly before bed sounds counterintuitive. But the clinical results speak for themselves.',author:'Dr. Meera Patel',role:'Skin Researcher',date:'Mar 15, 2025',read:5,saves:1500,img:'https://i.pinimg.com/236x/e9/e2/59/e9e259a67f7e605b114d88ab0706edd6.jpg',av:AV3,tags:['Hydration','Slugging'],content:'<p>Petroleum jelly is inert, non-comedogenic, and creates a seal that dramatically reduces transepidermal water loss overnight. Best for dry and compromised barrier skin — not oily or acne-prone.</p>'},
+  {id:18,cat:'routine',title:'Building a Routine for Sensitive Skin: Step by Step',excerpt:'Sensitive skin needs a routine built around what to avoid as much as what to include.',author:'Dr. Aisha Noor',role:'Dermatologist',date:'Jan 22, 2025',read:10,saves:2700,img:'https://i.pinimg.com/236x/6d/42/e0/6d42e0561938624e8b812122815ac033.jpg',av:AV1,tags:['Sensitive Skin','Barrier Repair'],content:'<p>Avoid: fragrance, alcohol, essential oils, physical exfoliation. Morning: gentle cleanser, centella serum, ceramide moisturizer, mineral SPF. Evening: same cleanser, ceramide moisturizer. Introduce one active per 4 weeks.</p>'},
+  {id:43,cat:'routine',title:'The Minimalist Skincare Method: 3 Products, Maximum Results',excerpt:'More steps doesn\'t mean better skin. This stripped-back approach uses three products to outperform most 10-step routines.',author:'Dr. Aisha Noor',role:'Dermatologist',date:'Apr 27, 2025',read:7,saves:3100,img:'https://i.pinimg.com/1200x/83/a8/f8/83a8f84809a4e679adcd6c01aabbab8c.jpg',av:AV1,tags:['Routine','Barrier Repair'],content:'<p>One gentle cleanser, one active serum, one moisturizer with SPF. Eliminate friction, reduce cumulative irritation, and stay consistent. Consistency beats complexity every single time.</p>'},
+  {id:44,cat:'routine',title:'How to Introduce Retinol Without the Purge',excerpt:'Retinol purging is real — but it\'s manageable. This slow introduction protocol gets you glowing without weeks of irritation.',author:'Sara Malik',role:'Esthetician',date:'Apr 23, 2025',read:8,saves:2600,img:'https://i.pinimg.com/236x/7e/f5/01/7ef501c7a50872d2282338985447b77f.jpg',av:AV2,tags:['Retinol','Night Routine'],content:'<p>The sandwich method: moisturizer → retinol → moisturizer. Week 1–2: 0.025% twice weekly. Week 3–4: three times weekly. Month 2: every other night. Month 3: nightly. Never rush the progression.</p>'},
+  {id:45,cat:'routine',title:'Your Gym Skin Routine: Before, During & After Workout',excerpt:'Exercise is incredible for your skin — but only if you manage sweat, friction, and UV exposure correctly.',author:'Sara Malik',role:'Esthetician',date:'Apr 19, 2025',read:6,saves:1700,img:'https://images.unsplash.com/photo-1525904097878-94fb15835963?w=700&q=80',av:AV2,tags:['Routine','SPF'],content:'<p>Before: cleanse, lightweight moisturizer, skip actives. During: blot, don\'t wipe. After: cleanse within 30 minutes, reapply ceramide moisturizer and SPF if heading outdoors.</p>'},
+  {id:19,cat:'lifestyle',title:'How Stress Is Secretly Aging Your Skin',excerpt:'Cortisol surges trigger breakouts, dullness, and accelerated aging. Here is exactly what happens inside your skin when you\'re stressed.',author:'Dr. Meera Patel',role:'Skin Researcher',date:'Apr 10, 2025',read:8,saves:2400,img:'https://i.pinimg.com/1200x/c5/c3/51/c5c351b4da74155f6af06da93305b6db.jpg',av:AV3,tags:['Stress','Lifestyle'],content:'<p>Cortisol triggers increased sebum, systemic inflammation, and barrier dysfunction simultaneously. Chronic stress also accelerates telomere shortening — premature aging at a genetic level.</p>'},
+  {id:20,cat:'lifestyle',title:'Diet & Skin: What the Science Actually Says',excerpt:'Chocolate causes acne. Collagen supplements plump your skin. Dairy triggers breakouts. We check the evidence.',author:'Dr. Meera Patel',role:'Skin Researcher',date:'Mar 20, 2025',read:10,saves:2900,img:'https://i.pinimg.com/736x/53/f8/c2/53f8c2410fc8166c591863666927375d.jpg',av:AV3,tags:['Diet','Lifestyle'],content:'<p>High-glycemic foods cause insulin spikes that increase sebum and inflammation. The chocolate-acne link is likely the sugar and dairy in milk chocolate, not cocoa itself.</p>'},
+  {id:21,cat:'lifestyle',title:'Sleep & Skin: The 8-Hour Beauty Investment',excerpt:'While you sleep, your skin goes into full repair mode. Skimp on sleep and you\'re sabotaging every product in your routine.',author:'Sara Malik',role:'Esthetician',date:'Feb 25, 2025',read:7,saves:2000,img:'https://i.pinimg.com/736x/e2/8d/49/e28d49f6902d655409c07f12a949f4ed.jpg',av:AV2,tags:['Sleep','Anti-Aging'],content:'<p>Growth hormone surges during sleep, stimulating collagen production. Cortisol drops, allowing barrier restoration. Chronic sleep deprivation reduces barrier recovery speed measurably.</p>'},
+  {id:22,cat:'lifestyle',title:'Clean Beauty vs Science-Backed Beauty: A Frank Discussion',excerpt:'The clean beauty movement has done tremendous good. It has also spread genuine misinformation.',author:'Dr. Meera Patel',role:'Skin Researcher',date:'Mar 25, 2025',read:11,saves:1800,img:'https://i.pinimg.com/736x/e5/13/e3/e513e31b88527b1afbd315fdb4717984.jpg',av:AV3,tags:['Clean Beauty','Lifestyle'],content:'<p>Clean beauty is not a regulatory term. Fragrance — synthetic or natural — is the most common skincare allergen, yet appears in both clean and conventional products. Judge ingredients individually.</p>'},
+  {id:23,cat:'lifestyle',title:'Exercise & Your Skin: The Complete Picture',excerpt:'Exercise increases circulation, reduces inflammation, and helps the skin microbiome. But it also triggers sweat and friction.',author:'Sara Malik',role:'Esthetician',date:'Feb 5, 2025',read:7,saves:1600,img:'https://i.pinimg.com/736x/3d/c4/a5/3dc4a560463e1a62af4c309c661655ff.jpg',av:AV2,tags:['Exercise','Lifestyle'],content:'<p>Consistent aerobic exercise measurably improves skin barrier function and elasticity. But sweat mixed with SPF and makeup creates a breeding ground for bacteria — cleanse within 30 minutes.</p>'},
+  {id:24,cat:'lifestyle',title:'Your Skin in Your 20s, 30s, 40s, and 50s',excerpt:'Your skin\'s needs change dramatically every decade. The product that worked at 25 may be actively wrong at 42.',author:'Dr. Aisha Noor',role:'Dermatologist',date:'Jan 15, 2025',read:12,saves:3200,img:'https://i.pinimg.com/1200x/4f/75/2f/4f752f37f431fce1127772538e4adbe9.jpg',av:AV1,tags:['Anti-Aging','Lifestyle'],content:'<p>20s: prevention — SPF and antioxidants. 30s: add retinol. 40s: richer moisturizers and ceramides. 50s+: hormonal changes reduce skin thickness — consider consulting a dermatologist for prescription actives.</p>'},
+  {id:25,cat:'reviews',title:'We Tested 14 Vitamin C Serums. Here\'s the Truth.',excerpt:'Lab analysis, real-world testing, 90 days of skin photography. We found which actually work — and which are placebos.',author:'Sara Malik',role:'Esthetician',date:'Apr 5, 2025',read:15,saves:5100,img:'https://i.pinimg.com/1200x/45/f3/a5/45f3a52ebdd443d41ed398fb9c0129fe.jpg',av:AV2,tags:['Vitamin C','Reviews'],content:'<p>Lab results: 4 of 14 serums had less vitamin C than labelled. 3 had already oxidized before expiry. Winners shared: dark glass packaging, pH below 3.5, ferulic acid and vitamin E as stabilizers.</p>'},
+  {id:26,cat:'reviews',title:'5 Retinol Products Dermatologists Actually Use',excerpt:'We asked 8 board-certified dermatologists what\'s in their own skincare routine. The results were consistent.',author:'Dr. Meera Patel',role:'Skin Researcher',date:'Mar 18, 2025',read:9,saves:3800,img:'https://i.pinimg.com/1200x/ea/88/4d/ea884dc7be9885c04160d70b661aee16.jpg',av:AV3,tags:['Retinol','Reviews'],content:'<p>6 of 8 dermatologists used prescription tretinoin at 0.025–0.05%. For OTC, encapsulated retinol was universally preferred. All agreed: consistency beats concentration every time.</p>'},
+  {id:27,cat:'reviews',title:'Budget vs Luxury Moisturizers: A Blind Panel Test',excerpt:'We removed all branding and asked 50 participants to use both formulas for 4 weeks. The results will surprise you.',author:'Sara Malik',role:'Esthetician',date:'Feb 22, 2025',read:12,saves:4200,img:'https://i.pinimg.com/736x/dd/ac/5e/ddac5ea1d4448875e0fd753d288264be.jpg',av:AV2,tags:['Reviews','Moisturizer'],content:'<p>A $12 drugstore moisturizer performed statistically equivalently to a $180 luxury formula on barrier function measurements. The primary difference: sensory experience. You pay for packaging and texture.</p>'},
+  {id:28,cat:'reviews',title:'The Best SPFs for Every Skin Type, Tested',excerpt:'SPF is non-negotiable but deeply personal. We tested 22 formulas across every skin type.',author:'Dr. Aisha Noor',role:'Dermatologist',date:'Feb 8, 2025',read:13,saves:4700,img:'https://i.pinimg.com/1200x/82/23/2e/82232e334bee7e4ff54ffde9d3793010.jpg',av:AV1,tags:['SPF','Reviews'],content:'<p>Oily skin: lightweight zinc oxide gels. Dry skin: SPF moisturizer hybrids with HA. Sensitive: mineral-only. Deeper skin tones: tinted mineral SPFs that also protect against visible light.</p>'},
+  {id:29,cat:'reviews',title:'Gua Sha vs Jade Roller: Which One Is Worth It?',excerpt:'Both are beautiful. Both are everywhere. But do they actually work? We put both through a 12-week test.',author:'Sara Malik',role:'Esthetician',date:'Jan 28, 2025',read:8,saves:2300,img:'https://i.pinimg.com/1200x/2f/bf/87/2fbf870729528e7388f73b476145ff55.jpg',av:AV2,tags:['Gua Sha','Reviews'],content:'<p>Gua sha produced greater improvements in jaw definition. Jade rolling produced superior product absorption when used immediately after serum. Both require daily use of 8 minutes minimum for results.</p>'},
+  {id:30,cat:'reviews',title:'The Niacinamide Product Hall of Fame',excerpt:'After testing 20 niacinamide products across 6 months, these five earned a permanent place in our routines.',author:'Dr. Meera Patel',role:'Skin Researcher',date:'Jan 12, 2025',read:10,saves:3100,img:'https://i.pinimg.com/736x/f0/a2/4c/f0a24ce3aae453ee2d39e1d2864f7db0.jpg',av:AV3,tags:['Niacinamide','Reviews'],content:'<p>Criteria: minimum 4% concentration, no fragrance or alcohol, stable pH 5.5–7, zinc as co-ingredient. The zinc-niacinamide combination shows synergistic effects on sebum regulation neither achieves alone.</p>'},
+  {id:31,cat:'treatments',title:'At-Home Lymphatic Drainage: The 8-Minute Guide',excerpt:'This massage technique visibly depuffs, sculpts, and adds a lit-from-within glow. No expensive tools required.',author:'Dr. Meera Patel',role:'Skin Researcher',date:'Apr 3, 2025',read:6,saves:1900,img:'https://i.pinimg.com/1200x/18/fd/45/18fd45e3e6084cd53ab7b6810e1ab16b.jpg',av:AV3,tags:['Massage','Treatments'],content:'<p>Use very light pressure — lighter than you think necessary. Heavy pressure compresses lymph vessels and reverses the effect. Always work upward and outward from center, finishing at the collarbone.</p>'},
+  {id:32,cat:'treatments',title:'Chemical Exfoliation at Home: The Complete Safety Guide',excerpt:'AHAs and BHAs used incorrectly are responsible for the most common barrier damage seen in dermatology clinics.',author:'Dr. Aisha Noor',role:'Dermatologist',date:'Mar 12, 2025',read:10,saves:2500,img:'https://i.pinimg.com/1200x/4e/99/ec/4e99ec3ae14f1367ef5ab3c243823142.jpg',av:AV1,tags:['AHA/BHA','Treatments'],content:'<p>Most common mistakes: using AHAs daily from the start, layering multiple acids, not using SPF after, applying to wet skin where penetration is dramatically elevated.</p>'},
+  {id:33,cat:'treatments',title:'LED Light Therapy: Separating Fact from Hype',excerpt:'Red light, blue light, near-infrared — at-home LED devices promise everything. Here\'s what clinical evidence actually supports.',author:'Dr. Meera Patel',role:'Skin Researcher',date:'Feb 20, 2025',read:9,saves:2800,img:'https://i.pinimg.com/1200x/49/31/fb/4931fb99da7509d9731857a0db853e86.jpg',av:AV3,tags:['LED','Treatments'],content:'<p>Red light (630–700nm): well-supported for collagen production and inflammation reduction. Blue light (415nm): kills acne bacteria but has limited penetration. At-home devices show a fraction of clinical results — consistency is essential.</p>'},
+  {id:34,cat:'treatments',title:'Facial Massage for Jaw Definition: The Technique That Works',excerpt:'Facial massage for sculpting has clinical support — when the right technique is applied consistently.',author:'Sara Malik',role:'Esthetician',date:'Feb 2, 2025',read:7,saves:2100,img:'https://i.pinimg.com/736x/ce/93/21/ce93210fedbe29ea8b7e23706e5afd60.jpg',av:AV2,tags:['Massage','Treatments'],content:'<p>Start at chin, upward strokes along jawline to ear (x10 each side), then drain from ear down neck to collarbone (x5). Results require 5 consecutive days to appear and 4 weeks for lasting structural change.</p>'},
+  {id:35,cat:'treatments',title:'Microneedling at Home vs in Clinic',excerpt:'At-home dermarollers and professional microneedling both create micro-channels in skin. The depth difference changes everything.',author:'Dr. Aisha Noor',role:'Dermatologist',date:'Jan 20, 2025',read:11,saves:3500,img:'https://i.pinimg.com/736x/10/37/bd/1037bd57b4fb2d4fbbe722dcb56448fb.jpg',av:AV1,tags:['Microneedling','Treatments'],content:'<p>At-home: 0.2–0.5mm — enhances product penetration by up to 40x. Professional: 1.0–2.5mm — triggers real collagen-producing wound healing cascade. After rolling, use HA and ceramides only — never vitamin C or retinol directly after.</p>'},
+  {id:36,cat:'treatments',title:'Sheet Masks: What They Do, What They Don\'t',excerpt:'Sheet masks are the best-selling skincare category globally. Most people are using them wrong.',author:'Sara Malik',role:'Esthetician',date:'Jan 5, 2025',read:6,saves:1400,img:'https://i.pinimg.com/736x/e6/1e/74/e61e74b3ba571fa5b5da7d8ebd410cb1.jpg',av:AV2,tags:['Sheet Mask','Treatments'],content:'<p>Sheet masks work via occlusion — trapping actives against skin for better penetration. Remove after exactly 20 minutes. Leaving them on longer reverses moisture absorption. Apply moisturizer immediately after.</p>'},
+];
+
+const TAGS=['Vitamin C','Retinol','Ceramides','Hyaluronic Acid','SPF','K-Beauty','Peptides','AHA/BHA','Barrier Repair','Anti-Aging','Hydration','Niacinamide','Gua Sha','LED','Glass Skin','Azelaic Acid'];
+const TAG_CAT={'Ceramides':'skincare','Glass Skin':'skincare','K-Beauty':'skincare','Barrier Repair':'skincare','SPF':'skincare','Hyperpigmentation':'skincare','Rosacea':'skincare','Acne':'skincare','Retinol':'ingredients','Anti-Aging':'ingredients','Niacinamide':'ingredients','Hyaluronic Acid':'ingredients','Hydration':'ingredients','AHA/BHA':'ingredients','Peptides':'ingredients','Vitamin C':'ingredients','Azelaic Acid':'ingredients','Morning Routine':'routine','Night Routine':'routine','Layering':'routine','Cleansing':'routine','Sensitive Skin':'routine','Stress':'lifestyle','Diet':'lifestyle','Sleep':'lifestyle','Clean Beauty':'lifestyle','Exercise':'lifestyle','Reviews':'reviews','Moisturizer':'reviews','Gua Sha':'reviews','Massage':'treatments','LED':'treatments','Microneedling':'treatments','Sheet Mask':'treatments'};
+
+let curCat='all',searchQ='',curPage=1,viewMode='grid',sortMode='newest';
+const PER_PAGE=9,savedSet=new Set();
+let openId=null,featuredSaved=false,isFollowing=false;
+
+function getFiltered(){
+  let arr=BLOGS.filter(b=>{
+    const mc=curCat==='all'||b.cat===curCat;
+    const q=searchQ.toLowerCase();
+    const mq=!q||b.title.toLowerCase().includes(q)||b.excerpt.toLowerCase().includes(q)||b.cat.toLowerCase().includes(q)||(b.tags||[]).some(t=>t.toLowerCase().includes(q));
+    return mc&&mq;
+  });
+  if(sortMode==='oldest')arr=[...arr].reverse();
+  else if(sortMode==='popular')arr=[...arr].sort((a,b)=>b.saves-a.saves);
+  else if(sortMode==='quick')arr=[...arr].sort((a,b)=>a.read-b.read);
+  return arr;
+}
+function applySort(){sortMode=document.getElementById('sortSelect').value;curPage=1;renderGrid()}
+function setView(m){
+  viewMode=m;
+  ['gridBtn','gridBtn2'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle('active',m==='grid')});
+  ['listBtn','listBtn2'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle('active',m==='list')});
+  renderGrid();
+}
+function renderGrid(){
+  const grid=document.getElementById('blogGrid');
+  const all=getFiltered();
+  const total=Math.ceil(all.length/PER_PAGE);
+  curPage=Math.min(curPage,total||1);
+  const slice=all.slice((curPage-1)*PER_PAGE,curPage*PER_PAGE);
+  document.getElementById('resultsCount').textContent=all.length+' article'+(all.length!==1?'s':'');
+  document.getElementById('gridLabel').textContent=all.length+' article'+(all.length!==1?'s':'')+(curCat!=='all'?' in '+curCat:'')+(searchQ?' matching "'+searchQ+'"':'');
+  grid.className='grid-3'+(viewMode==='list'?' list-view':'');
+  if(!slice.length){
+    grid.innerHTML=`<div class="no-results"><span>🌸</span><h3>No Articles Found</h3><p>Try a different search or category.</p><button onclick="clearAll()">Clear Filters</button></div>`;
+    document.getElementById('pagination').innerHTML='';return;
+  }
+  grid.innerHTML=slice.map((b,i)=>{
+    const wide=i===0&&curCat==='all'&&!searchQ&&viewMode==='grid'&&sortMode==='newest';
+    const sv=savedSet.has(b.id);
+    const tgs=(b.tags||[]).map(t=>`<span class="card-tag">${t}</span>`).join('');
+    if(viewMode==='list'){
+      return `<div class="card" style="animation-delay:${i*.05}s">
+        <div style="display:flex">
+          <div class="card-img" style="width:200px;flex-shrink:0;height:155px"><img src="${b.img}" alt="${b.title}" loading="lazy"><div class="card-cat">${b.cat}</div></div>
+          <div class="card-body" style="flex:1;padding:18px 22px;display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div class="card-meta"><span class="card-date">${b.date}</span><span class="card-dot"></span><span class="card-read">${b.read} min</span><span class="card-dot"></span><span class="card-read">${(b.saves/1000).toFixed(1)}K saves</span></div>
+              <div class="card-title" onclick="openMo(${b.id})">${b.title}</div>
+              <div class="card-excerpt">${b.excerpt}</div>
+              <div class="card-tags">${tgs}</div>
+            </div>
+            <div class="card-footer"><div class="c-author"><img class="c-av" src="${b.av}" alt=""></div><div class="card-actions"><button class="card-save${sv?' saved':''}" onclick="toggleSave(${b.id},this)">${sv?'💗':'🤍'}</button><button class="c-share" onclick="shareById(${b.id})">↗</button><button class="c-link" onclick="openMo(${b.id})">Read →</button></div></div>
+          </div>
+        </div>
+      </div>`;
+    }
+    return `<div class="card${wide?' card-wide':''}" style="animation-delay:${i*.07}s" onclick="openMo(${b.id})">
+      <div class="card-img"><img src="${b.img}" alt="${b.title}" loading="lazy"><div class="card-cat">${b.cat}</div><button class="card-save${sv?' saved':''}" onclick="event.stopPropagation();toggleSave(${b.id},this)">${sv?'💗':'🤍'}</button></div>
+      <div class="card-body">
+        <div class="card-meta"><span class="card-date">${b.date}</span><span class="card-dot"></span><span class="card-read">${b.read} min</span><span class="card-dot"></span><span class="card-read">${(b.saves/1000).toFixed(1)}K saves</span></div>
+        <div class="card-title">${b.title}</div>
+        <div class="card-excerpt">${b.excerpt}</div>
+        <div class="card-tags">${tgs}</div>
+        <div class="card-footer"><div class="c-author"><img class="c-av" src="${b.av}" alt=""></div><div class="card-actions"><button class="card-save${sv?' saved':''}" onclick="event.stopPropagation();toggleSave(${b.id},this)">${sv?'💗':'🤍'}</button><button class="c-share" onclick="event.stopPropagation();shareById(${b.id})">↗</button><button class="c-link" onclick="event.stopPropagation();openMo(${b.id})">Read →</button></div></div>
+      </div>
+    </div>`;
+  }).join('');
+  renderPag(total);buildYMLike();
+  setTimeout(()=>addHover(document.querySelectorAll('.card,.pag-btn,.tc-tag')),100);
+}
+function renderPag(total){
+  const pag=document.getElementById('pagination');
+  if(total<=1){pag.innerHTML='';return}
+  let h=`<button class="pag-btn${curPage===1?' disabled':''}" onclick="goPage(${curPage-1})">←</button>`;
+  for(let i=1;i<=total;i++)h+=`<button class="pag-btn${i===curPage?' cur-pg':''}" onclick="goPage(${i})">${i}</button>`;
+  h+=`<button class="pag-btn${curPage===total?' disabled':''}" onclick="goPage(${curPage+1})">→</button>`;
+  pag.innerHTML=h;
+}
+function goPage(p){const total=Math.ceil(getFiltered().length/PER_PAGE);if(p<1||p>total)return;curPage=p;renderGrid();document.getElementById('filter-bar').scrollIntoView({behavior:'smooth'})}
+function toggleSave(id,el){if(savedSet.has(id)){savedSet.delete(id);el.classList.remove('saved');el.textContent='🤍';showToast('Removed from saved')}else{savedSet.add(id);el.classList.add('saved');el.textContent='💗';showToast('Article saved ✓')}if(openId===id)updateModalSaveBtn(id)}
+function toggleFeaturedSave(){featuredSaved=!featuredSaved;const btn=document.getElementById('fc-save-btn');btn.textContent=featuredSaved?'💗':'🤍';btn.classList.toggle('saved',featuredSaved);showToast(featuredSaved?'Article saved ✓':'Removed from saved')}
+function toggleSaveModal(){const id=openId;if(!id)return;if(savedSet.has(id)){savedSet.delete(id);showToast('Removed from saved')}else{savedSet.add(id);showToast('Article saved ✓')}updateModalSaveBtn(id);renderGrid()}
+function updateModalSaveBtn(id){const btn=document.getElementById('m-save-btn');if(btn)btn.textContent=savedSet.has(id)?'💗 Saved!':'🤍 Save Article'}
+function shareById(id){const b=BLOGS.find(x=>x.id===id);if(!b)return;navigator.clipboard.writeText(window.location.href).then(()=>showToast('Link copied!')).catch(()=>showToast('Share: '+b.title))}
+function shareArticle(){shareById(openId)}
+function copyLink(){navigator.clipboard.writeText(window.location.href).then(()=>showToast('Link copied!')).catch(()=>showToast('Copied!'))}
+function openMo(id){
+  const b=BLOGS.find(x=>x.id===id);if(!b)return;openId=id;
+  document.getElementById('m-img').src=b.img;
+  document.getElementById('m-cat').textContent='✦ '+b.cat.toUpperCase();
+  document.getElementById('m-title').textContent=b.title;
+  document.getElementById('m-av').src=b.av;
+  document.getElementById('m-author').textContent=b.author;
+  document.getElementById('m-role').textContent=b.role;
+  document.getElementById('m-read').textContent='⏱ '+b.read+' min read';
+  document.getElementById('m-date').textContent='📅 '+b.date;
+  document.getElementById('m-saves').textContent='💗 '+(b.saves/1000).toFixed(1)+'K saves';
+  document.getElementById('m-content').innerHTML=b.content;
+  updateModalSaveBtn(id);
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+  document.querySelector('.modal-box').scrollTop=0;
+}
+function closeMo(){document.getElementById('modal').classList.remove('open');document.body.style.overflow='';openId=null}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMo()});
+function buildSidebar(){
+  const top=[...BLOGS].sort((a,b)=>b.saves-a.saves).slice(0,5);
+  document.getElementById('sw-trending').innerHTML=top.map((b,i)=>`<div class="sw-trend-item" onclick="openMo(${b.id})"><div class="sw-t-num">0${i+1}</div><img class="sw-t-img" src="${b.img}" alt=""><div><div class="sw-t-title">${b.title}</div><div class="sw-t-meta">${b.read} min · ${(b.saves/1000).toFixed(1)}K saves</div></div></div>`).join('');
+  const quick=[...BLOGS].sort((a,b)=>a.read-b.read).slice(0,5);
+  document.getElementById('mostRead').innerHTML=quick.map(b=>`<div class="most-read-item" onclick="openMo(${b.id})"><div class="mr-bar"></div><div><div class="mr-title">${b.title}</div><div class="mr-meta">${b.read} min · ${b.cat}</div></div></div>`).join('');
+  document.getElementById('tagsCloud').innerHTML=TAGS.map(t=>`<button class="tc-tag" onclick="filterByTag('${t}')">${t}</button>`).join('');
+}
+function filterByTag(tag){
+  const mc=TAG_CAT[tag]||null;searchQ='';
+  document.getElementById('searchInput').value='';document.getElementById('clearBtn').classList.remove('show');
+  if(mc){curCat=mc;document.querySelectorAll('.ftag').forEach(b=>b.classList.toggle('active',b.dataset.cat===mc))}
+  else{searchQ=tag.toLowerCase();document.getElementById('searchInput').value=tag;document.getElementById('clearBtn').classList.add('show')}
+  document.querySelectorAll('.tc-tag').forEach(el=>el.classList.toggle('active',el.textContent===tag));
+  curPage=1;renderGrid();
+  setTimeout(()=>document.getElementById('blog-main').scrollIntoView({behavior:'smooth',block:'start'}),100);
+}
+document.getElementById('filterTags').addEventListener('click',e=>{
+  const btn=e.target.closest('.ftag');if(!btn)return;
+  document.querySelectorAll('.ftag').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  curCat=btn.dataset.cat;curPage=1;
+  document.querySelectorAll('.tc-tag').forEach(el=>el.classList.remove('active'));
+  searchQ='';document.getElementById('searchInput').value='';document.getElementById('clearBtn').classList.remove('show');
+  renderGrid();
+});
+document.getElementById('searchInput').addEventListener('input',e=>{searchQ=e.target.value.trim();curPage=1;document.getElementById('clearBtn').classList.toggle('show',e.target.value.length>0);renderGrid()});
+function clearSearch(){searchQ='';document.getElementById('searchInput').value='';document.getElementById('clearBtn').classList.remove('show');document.querySelectorAll('.tc-tag').forEach(el=>el.classList.remove('active'));curPage=1;renderGrid()}
+function clearAll(){curCat='all';searchQ='';curPage=1;document.getElementById('searchInput').value='';document.getElementById('clearBtn').classList.remove('show');document.querySelectorAll('.ftag').forEach(b=>b.classList.toggle('active',b.dataset.cat==='all'));document.querySelectorAll('.tc-tag').forEach(el=>el.classList.remove('active'));renderGrid()}
+function toggleFollow(){isFollowing=!isFollowing;const btn=document.getElementById('followBtn');btn.textContent=isFollowing?'✓ Following':'+ Follow Expert';btn.classList.toggle('following',isFollowing);showToast(isFollowing?'Following Dr. Aisha Noor! 🌸':'Unfollowed')}
+function subscribeNL(){const v=(document.getElementById('nl-email').value||'').trim();if(!v||!v.includes('@')){showToast('Please enter a valid email');return}document.getElementById('nl-email').value='';showToast('Welcome to the Glow Circle! 🌸')}
+function footerSub(){const v=(document.getElementById('ft-email').value||'').trim();if(!v||!v.includes('@')){showToast('Please enter a valid email');return}document.getElementById('ft-email').value='';showToast('Subscribed — stay glowing! ✓')}
+function buildYMLike(){
+  const el=document.getElementById('ymlikeGrid');if(!el)return;
+  const curIds=getFiltered().slice((curPage-1)*PER_PAGE,curPage*PER_PAGE).map(b=>b.id);
+  const picks=[...BLOGS].filter(b=>!curIds.includes(b.id)).sort((a,b)=>b.saves-a.saves).slice(0,6);
+  el.innerHTML=picks.map(b=>`<div class="ym-card" onclick="openMo(${b.id})"><img class="ym-img" src="${b.img}" alt="${b.title}" loading="lazy"><div class="ym-body"><div><div class="ym-cat">${b.cat}</div><div class="ym-title">${b.title}</div><div class="ym-meta">${b.author} · ${b.read} min</div></div><button class="ym-btn" onclick="event.stopPropagation();openMo(${b.id})">Read →</button></div></div>`).join('');
+}
+function buildArchive(){
+  const el=document.getElementById('archiveGrid');if(!el)return;
+  const picks=BLOGS.filter(b=>[3,8,13,25].includes(b.id));
+  el.innerHTML=picks.map(b=>`<div class="arc-card" onclick="openMo(${b.id})"><div class="arc-img"><img src="${b.img}" alt="${b.title}" loading="lazy"><div class="arc-img-cat">${b.cat}</div></div><div class="arc-body"><div class="arc-title">${b.title}</div><div class="arc-meta">${b.author} · ${b.read} min · ${b.date}</div><button class="arc-read-btn" onclick="event.stopPropagation();openMo(${b.id})">Read →</button></div></div>`).join('');
+}
+buildSidebar();renderGrid();buildArchive();buildYMLike();
+
+/* ── SPIN WIDGET LOGIC ── */
+(function(){
+ 
+  // Vibe → article category/tag mapping
+  const VIBE_MAP = {
+    glow:     ['skincare', 'ingredients'],
+    breakout: ['skincare', 'treatments'],
+    dry:      ['skincare', 'routine'],
+    lazy:     ['routine'],
+    antiage:  ['ingredients', 'lifestyle']
+  };
+ 
+  // Time of day → preferred categories
+  function getTimePrefs() {
+    const h = new Date().getHours();
+    if (h >= 5  && h < 12) return { label: 'morning', cats: ['routine', 'skincare'], badge: '☀️ Morning pick' };
+    if (h >= 12 && h < 17) return { label: 'afternoon', cats: ['ingredients', 'reviews'], badge: '🌤 Afternoon read' };
+    if (h >= 17 && h < 21) return { label: 'evening', cats: ['routine', 'treatments'], badge: '🌙 Evening ritual' };
+    return { label: 'night', cats: ['skincare', 'lifestyle'], badge: '🌟 Night read' };
+  }
+ 
+  // Set time strip text
+  const tp = getTimePrefs();
+  const tsEl = document.getElementById('spinTimeText');
+  if (tsEl) {
+    const labels = {
+      morning:   'Good morning — showing <strong>routine & SPF</strong> picks',
+      afternoon: 'Afternoon — showing <strong>ingredient deep dives</strong>',
+      evening:   'Evening — showing <strong>night ritual</strong> articles',
+      night:     'Late night — showing <strong>calm skin</strong> reads'
+    };
+    tsEl.innerHTML = labels[tp.label];
+  }
+ 
+  // Active vibe tracking
+  let activeVibe = 'glow';
+  let currentArticleId = null;
+ 
+  // Vibe button clicks
+  document.querySelectorAll('.spin-vibe-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.spin-vibe-btn').forEach(b => b.classList.remove('sv-active'));
+      btn.classList.add('sv-active');
+      activeVibe = btn.dataset.vibe;
+    });
+    // Also apply cursor hover effect
+    btn.addEventListener('mouseenter', () => { cursor.classList.add('hovered'); cursorRing.classList.add('hovered'); });
+    btn.addEventListener('mouseleave', () => { cursor.classList.remove('hovered'); cursorRing.classList.remove('hovered'); });
+  });
+ 
+  // Add hover to spin buttons
+  setTimeout(() => {
+    document.querySelectorAll('.spin-trigger-btn,.spin-read-btn,.spin-again-btn').forEach(el => {
+      el.addEventListener('mouseenter', () => { cursor.classList.add('hovered'); cursorRing.classList.add('hovered'); });
+      el.addEventListener('mouseleave', () => { cursor.classList.remove('hovered'); cursorRing.classList.remove('hovered'); });
+    });
+  }, 500);
+ 
+  // Pick a random article based on vibe + time
+  function pickArticle() {
+    const vibeCats = VIBE_MAP[activeVibe] || ['skincare'];
+    const timeCats = tp.cats;
+    // Combine: vibe-matched articles first, time-boosted
+    const pool = BLOGS.filter(b => vibeCats.includes(b.cat));
+    const boosted = pool.filter(b => timeCats.includes(b.cat));
+    const finalPool = boosted.length >= 3 ? boosted : pool;
+    // Exclude current article to avoid repeat
+    const options = finalPool.filter(b => b.id !== currentArticleId);
+    if (!options.length) return finalPool[Math.floor(Math.random() * finalPool.length)];
+    return options[Math.floor(Math.random() * options.length)];
+  }
+ 
+  // Render result card
+  function renderCard(article) {
+    document.getElementById('spin-img').src = article.img;
+    document.getElementById('spin-img').alt = article.title;
+    document.getElementById('spin-cat').textContent = article.cat.charAt(0).toUpperCase() + article.cat.slice(1);
+    document.getElementById('spin-time-badge').textContent = tp.badge;
+    document.getElementById('spin-title').textContent = article.title;
+    document.getElementById('spin-excerpt').textContent = article.excerpt;
+    document.getElementById('spin-author').textContent = article.author;
+    document.getElementById('spin-read').textContent = article.read + ' min read';
+    document.getElementById('spin-saves').textContent = (article.saves / 1000).toFixed(1) + 'K saves';
+    currentArticleId = article.id;
+  }
+ 
+  // Main spin function (exposed globally)
+  window.doSpin = function() {
+    const idle    = document.getElementById('spinIdle');
+    const overlay = document.getElementById('spinOverlay');
+    const card    = document.getElementById('spinCard');
+    const trigger = document.getElementById('spinTriggerWrap');
+ 
+    // Hide all, show spinner
+    idle.style.display    = 'none';
+    card.classList.remove('visible');
+    overlay.classList.add('visible');
+    trigger.style.opacity = '.4';
+    trigger.style.pointerEvents = 'none';
+ 
+    // Cycle through spinning messages for fun
+    const msgs = [
+      'Finding your perfect read…',
+      'Scanning 57 articles…',
+      'Consulting the skin gods…',
+      'Almost there…'
+    ];
+    let mi = 0;
+    const msgEl = overlay.querySelector('.spin-overlay-text');
+    const msgInterval = setInterval(() => {
+      mi = (mi + 1) % msgs.length;
+      msgEl.textContent = msgs[mi];
+    }, 400);
+ 
+    // Simulate spin delay (1.6s)
+    setTimeout(() => {
+      clearInterval(msgInterval);
+      const article = pickArticle();
+      renderCard(article);
+ 
+      overlay.classList.remove('visible');
+      card.classList.add('visible');
+      trigger.style.opacity = '1';
+      trigger.style.pointerEvents = 'all';
+ 
+      showToast('✦ Found your perfect read!');
+ 
+      // Add hover to newly rendered card
+      card.addEventListener('mouseenter', () => { cursor.classList.add('hovered'); cursorRing.classList.add('hovered'); });
+      card.addEventListener('mouseleave', () => { cursor.classList.remove('hovered'); cursorRing.classList.remove('hovered'); });
+    }, 1600);
+  };
+ 
+  // Open current spun article in modal
+  window.spinOpenArticle = function() {
+    if (currentArticleId) openMo(currentArticleId);
+  };
+ 
+})();
+ 
+
+ 
+</script>
+</body>
+</html>

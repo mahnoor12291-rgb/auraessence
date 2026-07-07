@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Aura Essence</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;400;500;600;700&Italiana&Jost:wght@300;400;500;600&Great+Vibes&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>   
+        :root {
+            --pink-400: #ff5c9e;
+            --pink-500: #e8437a;
+            --rose: #f43f6e;
+            --gold: #d4a96a;
+            --gold-light: #f0d5a8;
+            --cream: #fffaf7;
+            --charcoal: #2d1f26;
+            --mauve: #7d4f6b;
+            --text-soft: #9c7489;
+            --peach: #ffd4b8;
+            --blush: #fde8f0;
+            --radius-xl: 48px;
+            --radius-full: 9999px;
+            --font-display: 'Fraunces', serif;
+            --font-elegant: 'Italiana', serif;
+            --font-body: 'Jost', sans-serif;
+            --font-cursive: 'Great Vibes', cursive;
+            --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --transition: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: var(--font-body);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 20px;
+            /* background: url('https://i.pinimg.com/736x/da/37/c9/da37c9ecee519a0d8de073ffd020e28c.jpg') center/cover no-repeat; */
+        }
+
+        /* ── BACKGROUND IMAGE ── */
+        .bg-image {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://i.pinimg.com/1200x/66/ae/6f/66ae6f77ed5afbfecade78d03e73e411.jpg') center/cover no-repeat;
+            z-index: -2;
+        }
+
+        /* Pink/Rose tint overlay to match Aura Essence theme */
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(244, 63, 110, 0.25) 0%,
+                rgba(255, 92, 158, 0.18) 30%,
+                rgba(212, 169, 106, 0.15) 70%,
+                rgba(125, 79, 107, 0.22) 100%
+            );
+            z-index: -1;
+        }
+
+        /* Subtle grain texture */
+        .bg-grain {
+            position: fixed;
+            inset: 0;
+            opacity: 0.04;
+            z-index: -1;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        /* ── LOGIN CARD (Exact Layout Match) ── */
+        .login-wrapper {
+            width: 100%;
+            max-width: 460px;
+            animation: cardEntrance 0.9s var(--spring);
+        }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(24px) saturate(160%);
+            -webkit-backdrop-filter: blur(24px) saturate(160%);
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            border-radius: 44px;
+            padding: 55px 42px 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 25px 80px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+                0 1px 0 rgba(255, 255, 255, 0.2) inset;
+        }
+
+        /* Shimmer effect on card */
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(
+                circle at 30% 30%,
+                rgba(255, 255, 255, 0.08) 0%,
+                transparent 50%
+            );
+            animation: shimmer 12s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes shimmer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ── HEADER ── */
+        .login-header {
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-header h1 {
+            font-family: var(--font-display);
+            font-size: 2.4rem;
+            font-weight: 500;
+            color: #ffffff;
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-header p {
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.5;
+        }
+
+        /* ── FORM ─ */
+        .login-form {
+            position: relative;
+            z-index: 1;
+        }
+
+        .input-group-custom {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-custom {
+            width: 100%;
+            padding: 16px 50px 16px 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            border-radius: 16px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 400;
+            color: #ffffff;
+            outline: none;
+            transition: all 0.35s var(--transition);
+        }
+
+        .input-custom::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 300;
+        }
+
+        .input-custom:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 0 0 4px rgba(255, 92, 158, 0.15);
+        }
+
+        .input-custom:hover:not(:focus) {
+            border-color: rgba(255, 255, 255, 0.55);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.15rem;
+            cursor: pointer;
+            transition: all 0.3s var(--spring);
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+
+        .input-icon:hover {
+            color: #ffffff;
+            transform: translateY(-50%) scale(1.15);
+        }
+
+        /* ── REMEMBER ME ── */
+        .remember-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 24px 0 28px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .remember-checkbox {
+            position: relative;
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+        }
+
+        .remember-checkbox input {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            z-index: 2;
+            margin: 0;
+        }
+
+        .checkmark-box {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s var(--spring);
+        }
+
+        .checkmark-box i {
+            color: #ffffff;
+            font-size: 0.7rem;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s var(--spring);
+        }
+
+        .remember-checkbox input:checked + .checkmark-box {
+            background: linear-gradient(135deg, var(--pink-400), var(--rose));
+            border-color: transparent;
+        }
+
+        .remember-checkbox input:checked + .checkmark-box i {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .remember-label {
+            font-size: 0.92rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 400;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* ── LOGIN BUTTON ── */
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #f4a89a 0%, #e8907e 50%, #d4786a 100%);
+            border: none;
+            border-radius: var(--radius-full);
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: #ffffff;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s var(--spring);
+            box-shadow: 0 8px 32px rgba(212, 120, 106, 0.35);
+            margin-bottom: 20px;
+            letter-spacing: 0.02em;
+        }
+
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.25),
+                transparent
+            );
+            transition: left 0.7s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 14px 44px rgba(212, 120, 106, 0.45);
+            background: linear-gradient(135deg, #f7b5a8 0%, #eb9d8c 50%, #dc8577 100%);
+        }
+
+        .login-btn:hover::before {
+            left: 100%;
+        }
+
+        .login-btn:active {
+            transform: translateY(-1px) scale(0.99);
+        }
+
+        /* Loading state */
+        .login-btn.loading {
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        .login-btn .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 10px;
+        }
+
+        .login-btn.loading .spinner {
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ── SIGNUP LINK ── */
+        .signup-text {
+            text-align: center;
+            font-size: 0.92rem;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 30px;
+        }
+
+        .signup-link {
+            color: #ffffff;
+            font-weight: 600;
+            text-decoration: none;
+            margin-left: 4px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .signup-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: #ffffff;
+            transition: width 0.35s var(--spring);
+        }
+
+        .signup-link:hover {
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+        }
+
+        .signup-link:hover::after {
+            width: 100%;
+        }
+
+        /* ── FOOTER CREDIT ── */
+        .login-footer {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding-top: 10px;
+        }
+
+        .login-footer p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 300;
+        }
+
+        .login-footer .credit-name {
+            font-family: var(--font-cursive);
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-left: 4px;
+        }
+
+        /* ── FLOATING DECORATIONS ── */
+        .float-petal {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+            animation: petalFloat 8s ease-in-out infinite;
+        }
+
+        .float-petal-1 {
+            top: 15%;
+            left: 8%;
+            font-size: 1.5rem;
+            animation-delay: 0s;
+        }
+
+        .float-petal-2 {
+            top: 25%;
+            right: 10%;
+            font-size: 1.2rem;
+            animation-delay: 2s;
+        }
+
+        .float-petal-3 {
+            bottom: 20%;
+            left: 12%;
+            font-size: 1.3rem;
+            animation-delay: 4s;
+        }
+
+        .float-petal-4 {
+            bottom: 30%;
+            right: 8%;
+            font-size: 1rem;
+            animation-delay: 6s;
+        }
+
+        @keyframes petalFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+                opacity: 0.8;
+            }
+        }
+
+        /* ── TOAST NOTIFICATION ── */
+        .toast-container {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast-custom {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-left: 4px solid var(--pink-400);
+            border-radius: 16px;
+            padding: 14px 20px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: toastSlideIn 0.5s var(--spring);
+            min-width: 280px;
+        }
+
+        @keyframes toastSlideIn {
+            from {
+                transform: translateX(120%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--pink-400), var(--rose));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .toast-content h5 {
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            color: var(--charcoal);
+            margin: 0 0 2px;
+            font-weight: 600;
+        }
+
+        .toast-content p {
+            font-size: 0.8rem;
+            color: var(--text-soft);
+            margin: 0;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 576px) {
+            body {
+                padding: 16px;
+                align-items: flex-start;
+                padding-top: 40px;
+            }
+
+            .login-card {
+                padding: 42px 28px 32px;
+                border-radius: 36px;
+            }
+
+            .login-header h1 {
+                font-size: 2rem;
+            }
+
+            .login-header p {
+                font-size: 0.88rem;
+            }
+
+            .input-custom {
+                padding: 14px 46px 14px 18px;
+                font-size: 0.95rem;
+            }
+
+            .login-btn {
+                padding: 14px;
+                font-size: 1.15rem;
+            }
+
+            .float-petal {
+                display: none;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .login-card {
+                padding: 36px 22px 28px;
+                border-radius: 32px;
+            }
+
+            .login-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .remember-row {
+                margin: 20px 0 24px;
+            }
+        }
+
+        /* ── TOUCH DEVICE OPTIMIZATIONS ── */
+        @media (hover: none) {
+            .login-btn:hover {
+                transform: none;
+            }
+            
+            .input-icon:hover {
+                transform: translateY(-50%);
+            }
+        }
+
+        /* ── REDUCED MOTION ── */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Layers -->
+    <div class="bg-image"></div>
+    <div class="bg-overlay"></div>
+    <div class="bg-grain"></div>
+
+    <!-- Floating Petals -->
+    <div class="float-petal float-petal-1">🌸</div>
+    <div class="float-petal float-petal-2">✨</div>
+    <div class="float-petal float-petal-3">🌷</div>
+    <div class="float-petal float-petal-4">💫</div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Login Card -->
+    <div class="login-wrapper" data-aos="fade-up" data-aos-duration="900" data-aos-easing="ease-out-back">
+        <div class="login-card">
+            
+            <!-- Header -->
+            <div class="login-header" data-aos="fade-down" data-aos-delay="200">
+                <h1>Login</h1>
+                <p>welcome back please login to your account</p>
+            </div>
+
+            <!-- Form -->
+            <form class="login-form" id="loginForm">
+                
+                <!-- Username -->
+                <div class="input-group-custom" data-aos="fade-right" data-aos-delay="300">
+                    <input 
+                        type="text" 
+                        class="input-custom" 
+                        id="username" 
+                        placeholder="User Name"
+                        autocomplete="username"
+                        required
+                    >
+                    <i class="bi bi-person-fill input-icon" id="userIcon"></i>
+                </div>
+
+                <!-- Password -->
+                <div class="input-group-custom" data-aos="fade-right" data-aos-delay="400">
+                    <input 
+                        type="password" 
+                        class="input-custom" 
+                        id="password" 
+                        placeholder="Password"
+                        autocomplete="current-password"
+                        required
+                    >
+                    <button type="button" class="input-icon" id="togglePassword" aria-label="Toggle password visibility">
+                        <i class="bi bi-eye-slash-fill" id="eyeIcon"></i>
+                    </button>
+                </div>
+
+                <!-- Remember Me -->
+                <div class="remember-row" data-aos="fade-up" data-aos-delay="500">
+                    <label class="remember-checkbox">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="checkmark-box">
+                            <i class="bi bi-check-lg"></i>
+                        </span>
+                    </label>
+                    <label class="remember-label" for="rememberMe">Remember me</label>
+                </div>
+
+                <!-- Login Button -->
+                <button type="submit" class="login-btn" id="loginBtn" data-aos="zoom-in" data-aos-delay="600">
+                    <span class="spinner"></span>
+                    <span class="btn-text">Login</span>
+                </button>
+            </form>
+
+            <!-- Signup Link -->
+            <div class="signup-text" data-aos="fade-up" data-aos-delay="700">
+                Don't have an account? <a href="#" class="signup-link" id="signupLink">Singnup</a>
+            </div>
+
+            <!-- Footer Credit -->
+            <div class="login-footer" data-aos="fade-up" data-aos-delay="800">
+                <p>Archived by <span class="credit-name">Alina Goli</span></p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+         // If already logged in this session, skip the login page
+        if (sessionStorage.getItem('aura_logged_in') === 'true') {
+            window.location.href = sessionStorage.getItem('aura_redirect_after_login') || 'index.html';
+        }
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 50,
+            easing: 'ease-out-cubic'
+        });
+
+        // ── Password Toggle ──
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        const eyeIcon = document.getElementById('eyeIcon');
+
+        togglePassword.addEventListener('click', function() {
+            const isPassword = passwordInput.getAttribute('type') === 'password';
+            passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+            
+            eyeIcon.classList.toggle('bi-eye-slash-fill');
+            eyeIcon.classList.toggle('bi-eye-fill');
+            
+            // Bounce animation
+            this.style.transform = 'translateY(-50%) scale(1.3)';
+            setTimeout(() => {
+                this.style.transform = 'translateY(-50%) scale(1)';
+            }, 200);
+        });
+
+        // ── Form Submission ──
+        const loginForm = document.getElementById('loginForm');
+        const loginBtn = document.getElementById('loginBtn');
+
+        loginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+
+            if (!username || !password) {
+                showToast('Missing Info', 'Please fill in all fields', 'warning');
+                return;
+            }
+
+            // Loading state
+            loginBtn.classList.add('loading');
+            loginBtn.disabled = true;
+
+            // Simulate API call
+            await new Promise(resolve => setTimeout(resolve, 1800));
+
+            loginBtn.classList.remove('loading');
+            loginBtn.disabled = false;
+
+            // Remember me
+            if (rememberMe) {
+                localStorage.setItem('ae_username', username);
+            } else {
+                localStorage.removeItem('ae_username');
+            }
+
+            // showToast('Welcome Back! ✨', `Logged in as ${username}`);
+            
+            // Redirect simulation
+            // setTimeout(() => {
+            //     console.log('Redirecting to dashboard...');
+                // window.location.href = 'dashboard.html';
+        //     }, 1500);
+        // });
+
+        showToast('Welcome Back! ✨', `Logged in as ${username}`);
+
+            // ── Set session login state (no backend) ──
+            sessionStorage.setItem('aura_logged_in', 'true');
+            sessionStorage.setItem('aura_username', username);
+            sessionStorage.setItem('ae_auto_open_chat', 'true');
+
+            const redirectTo = sessionStorage.getItem('aura_redirect_after_login') || 'index.html';
+            sessionStorage.removeItem('aura_redirect_after_login');
+
+            setTimeout(() => {
+                window.location.href = redirectTo;
+            }, 1200);
+        });
+
+        // ── Toast Notification ──
+        function showToast(title, message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast-custom';
+            
+            const iconMap = {
+                success: 'bi-check-lg',
+                warning: 'bi-exclamation-lg',
+                error: 'bi-x-lg'
+            };
+            
+            toast.innerHTML = `
+                <div class="toast-icon">
+                    <i class="bi ${iconMap[type]}"></i>
+                </div>
+                <div class="toast-content">
+                    <h5>${title}</h5>
+                    <p>${message}</p>
+                </div>
+            `;
+            
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'toastSlideIn 0.4s reverse forwards';
+                setTimeout(() => toast.remove(), 400);
+            }, 3500);
+        }
+
+        // ── Signup Link ──
+        document.getElementById('signupLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            showToast('Sign Up', 'Redirecting to registration...');
+        });
+
+        // ── Input Focus Effects ──
+        const inputs = document.querySelectorAll('.input-custom');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+                this.parentElement.style.transition = 'transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+
+        // ── Load Remembered Username ──
+        window.addEventListener('load', () => {
+            const saved = localStorage.getItem('ae_username');
+            if (saved) {
+                document.getElementById('username').value = saved;
+                document.getElementById('rememberMe').checked = true;
+            }
+        });
+
+        // ── Parallax on Mouse Move ──
+        document.addEventListener('mousemove', (e) => {
+            const petals = document.querySelectorAll('.float-petal');
+            const x = (e.clientX / window.innerWidth - 0.5) * 2;
+            const y = (e.clientY / window.innerHeight - 0.5) * 2;
+            
+            petals.forEach((petal, i) => {
+                const speed = (i + 1) * 8;
+                petal.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+
+        // ── Keyboard Shortcut ──
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && document.activeElement.tagName !== 'BUTTON') {
+                loginForm.requestSubmit();
+            }
+        });
+
+
+
+ 
+    </script>
+</body>
+</html>
